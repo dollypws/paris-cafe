@@ -1,0 +1,1172 @@
+COFFEE & BAKERY — Đặc tả website bán hàng
+Tài liệu mô tả đầy đủ chức năng, nội dung, luồng đặt hàng/giao hàng, thực đơn và trang quản trị. Phần thiết kế giao diện (màu sắc, font, hiệu ứng) không nằm trong tài liệu này vì sẽ do bên khác thực hiện. Dự án: paris-cafe.
+1. Tổng quan dự án
+1.1. Giới thiệu
+COFFEE & BAKERY là website bán hàng và giới thiệu thương hiệu cho một tiệm bánh – cà phê theo phong cách boulangerie & pâtisserie của Pháp, có bổ sung một số món bánh và đồ uống kiểu Anh. Website phục vụ hai việc chính: (1) giúp khách xem thực đơn và đặt món (lấy tại tiệm hoặc giao tận nơi), đặt bàn; (2) giúp chủ tiệm quản lý món, đơn hàng và đặt bàn theo thời gian thực.
+1.2. Mục tiêu
+• Khách xem thực đơn rõ ràng, tìm món nhanh, đặt hàng trong dưới 2 phút.
+• Hỗ trợ hai hình thức nhận hàng: lấy tại tiệm và giao tận nơi bằng shipper của tiệm, miễn phí giao hàng (freeship).
+• Giảm cuộc gọi/nhắn tin thủ công nhờ đặt bàn và đặt hàng trực tiếp trên web.
+• Chủ tiệm nhận đơn mới ngay lập tức, cập nhật trạng thái đơn, bật/tắt món hết hàng.
+• Website gọn, dễ dùng trên điện thoại, đúng tinh thần tiệm bánh Pháp.
+1.3. Đối tượng sử dụng
+Nhóm
+Nhu cầu chính
+Khách đi ngang, khách địa phương
+Xem menu, giờ mở cửa, đường đi, đặt bàn nhanh
+Khách đặt mang đi / giao tận nơi
+Chọn món, ghi chú, chọn giờ nhận hoặc địa chỉ giao, thanh toán
+Khách đặt bánh số lượng lớn, bánh sinh nhật, hộp quà
+Form đặt trước, tư vấn qua Zalo/điện thoại
+Khách du lịch / quốc tế
+Giao diện tiếng Việt; tên món giữ nguyên tên gốc tiếng Anh/Pháp
+Chủ tiệm / nhân viên
+Đăng nhập quản trị, quản lý món, đơn, đặt bàn, khuyến mãi, tin tức
+1.4. Phạm vi
+Có trong phiên bản này: website khách (trang chủ, thực đơn, giỏ hàng, đặt hàng, giao hàng, đặt bàn, đặt bánh trước, khuyến mãi/tin tức, gallery, giới thiệu, cửa hàng, liên hệ, tuyển dụng), trang quản trị, file dữ liệu món, thông báo đơn/đặt bàn thời gian thực.
+Chưa có (có thể làm giai đoạn sau): ứng dụng di động riêng, tích lũy điểm thành viên, tài khoản khách đầy đủ, tích hợp phần mềm kế toán/POS, đặt hàng qua nhiều chi nhánh.
+1.5. Tham khảo
+• Tinh thần bố cục: các ảnh tham khảo bạn đã gửi (Hakyo, menu Sourdough, Artemis Pastry, The Coffee of the World).
+• Website hakyo.vn: lấy ý tưởng về thanh điều hướng, trang Tin tức & Khuyến mãi, khối thông tin tiệm (địa chỉ, giờ hoạt động, mạng xã hội) và cụm nút liên hệ nổi ở cạnh màn hình.
+• Điểm không nên bắt chước từ hakyo.vn: thanh menu quá dài (có cả mục kỹ thuật như “Drive Sync — Privacy Policy”), hàng icon phía trên lặp lại chức năng của menu, và cụm nút liên hệ nổi có tới 6 nút (nên rút còn 4).
+Ba mẫu giao diện bổ sung (mẫu website bakery Shanti, mockup cupcake, mockup patisserie kiểu Pháp) do bên thiết kế dùng làm tham khảo bố cục: lưới danh mục dạng ảnh tròn kèm tên món, banner có một nút hành động rõ ràng, thẻ món có giá, khối trượt (slider) nhiều ảnh. Về chức năng chỉ lấy bố cục; không lấy nút “Log In | Sign Up” (website không có tài khoản khách). Hai mockup hồng/đào dùng tông màu khác bảng Kem – Nâu Espresso – Xanh Ô liu, và chữ trong hai ảnh đó bị méo (ảnh do AI tạo), nên chỉ tham khảo bố cục, không sao chép chữ. Bảng màu cuối cùng cần chốt với bên thiết kế.
+2. Sơ đồ website (Sitemap)
+2.1. Trang dành cho khách
+1.  Trang chủ
+2.  Thực đơn (có tìm kiếm, lọc danh mục)
+    ◦ Trang chi tiết món (hoặc cửa sổ xem nhanh)
+3.  Giỏ hàng (ngăn kéo bên phải, kèm trang thanh toán)
+4.  Thanh toán / Đặt hàng
+    ◦ Trang xác nhận đơn + theo dõi đơn
+5.  Đặt bàn
+6.  Đặt bánh trước / Hộp quà / Combo (có đặt cọc)
+7.  Khuyến mãi & Tin tức
+    ◦ Trang chi tiết bài viết
+8.  Giới thiệu / Câu chuyện
+9.  Cửa hàng (địa chỉ, bản đồ, giờ mở cửa)
+10.  Gallery
+11.  Liên hệ
+12.  Chính sách (giao hàng, đổi trả/hủy, đặt cọc, bảo mật, điều khoản)
+13.  Tuyển dụng (vị trí đang tuyển, chi tiết vị trí, form ứng tuyển kèm tải CV, trang xác nhận hồ sơ)
+14.  Trang 404 và trang bảo trì
+2.2. Thanh điều hướng đề xuất (giữ gọn)
+Thực đơn · Đặt bàn · Khuyến mãi · Giới thiệu · Cửa hàng · Liên hệ + biểu tượng Giỏ hàng. Website dùng tiếng Việt nên không có nút đổi ngôn ngữ.
+Các mục phụ (Gallery, Tuyển dụng, Chính sách) đặt ở footer để thanh điều hướng không dài.
+2.3. Trang quản trị
+Đăng nhập bằng Google · Tổng quan · Đơn hàng · Đặt bàn · Món ăn · Danh mục · Khuyến mãi/Mã giảm giá · Tin tức · Tuyển dụng (tin tuyển dụng, hồ sơ ứng viên) · Cài đặt tiệm (gồm logo) · Cài đặt giao hàng · Tài khoản nhân viên.
+3. Chi tiết từng trang dành cho khách
+3.1. Trang chủ
+Các khối nội dung theo thứ tự:
+1.  Header cố định: logo COFFEE & BAKERY, thanh điều hướng, biểu tượng giỏ hàng có số lượng món.
+2.  Hero: ảnh lớn món nổi bật, tiêu đề ngắn (ví dụ “Nướng thủ công mỗi sáng”), dòng phụ kiểu Coffee • Pastry • Sunlight, địa chỉ và dòng “Fresh batch daily”. Hai nút: Xem thực đơn và Đặt bàn.
+3.  Dải thông tin nhanh: trạng thái Đang mở cửa / Đã đóng cửa (tự tính theo giờ mở), giờ hoạt động hôm nay, nút Gọi ngay, Chỉ đường, Đặt giao hàng.
+4.  Du jour — Hôm nay có gì: 4–6 món ra lò hôm nay hoặc món theo mùa, quản trị viên chọn trong trang quản trị.
+5.  Câu chuyện ngắn: 2–3 câu về nghề làm bánh thủ công, nguyên liệu (bơ, bột, men tự nhiên), thợ làm bánh; nút Đọc thêm sang trang Giới thiệu.
+6.  Thực đơn theo danh mục: 4 thẻ danh mục (Pains & Viennoiseries, Pâtisseries, Salé, Boissons), bấm vào chuyển tới thực đơn đã lọc.
+7.  Món bán chạy / Best-seller: 4–8 món có nhãn.
+8.  Khuyến mãi đang chạy: 1–3 banner khuyến mãi (từ trang quản trị).
+9.  Giao hàng & đặt hàng: tóm tắt cách đặt, khu vực giao, thời gian chuẩn bị, miễn phí giao hàng trong khu vực phục vụ.
+10.  Hộp quà / Combo / Mùa lễ: 3–4 thẻ giới thiệu.
+11.  Đánh giá khách hàng: 3–6 nhận xét ngắn (nhập từ trang quản trị, có tên và ngày).
+12.  Gallery: lưới 4–8 ảnh, nút “Xem tất cả”.
+13.  Tin tức mới nhất: 3 bài gần nhất.
+14.  Đặt bàn nhanh: form rút gọn (ngày, giờ, số người) dẫn sang trang đặt bàn.
+15.  Footer: xem mục 3.12.
+3.2. Trang Thực đơn
+Bố cục chức năng
+• Ô tìm kiếm: tìm theo tên món (tiếng Việt, không phân biệt dấu: gõ “eclair” vẫn ra “Éclair”), tìm theo mô tả/nguyên liệu. Kết quả hiện ngay khi gõ, có thông báo “Không tìm thấy món phù hợp” kèm gợi ý.
+• Thanh lọc danh mục: Tất cả · Pains & Viennoiseries · Pâtisseries · Salé · Boissons.
+• Bộ lọc phụ:
+    ◦ Nguồn gốc: Tất cả / Pháp / Anh.
+    ◦ Nhãn: Mới ra lò / Best-seller / Theo mùa.
+    ◦ Dị ứng: ẩn món chứa gluten, sữa, trứng, hạt (tùy chọn).
+    ◦ Chỉ hiện món còn hàng (mặc định bật).
+• Sắp xếp: Mặc định · Giá tăng dần · Giá giảm dần · Tên A–Z.
+• Hiển thị: danh sách hàng ngang (ảnh bên trái, thông tin bên phải) giống thực đơn tham khảo; trên điện thoại hiển thị một cột.
+• Mỗi món hiển thị:
+    ◦ Ảnh món (có ảnh thay thế nếu thiếu ảnh).
+    ◦ Tên món (tên gốc), tên phụ/tiếng Anh nếu có.
+    ◦ Mô tả 1 dòng, thành phần chính (nếu có).
+    ◦ Giá định dạng $3.50, căn phải.
+    ◦ Nhãn: Mới, Best-seller, Theo mùa, Hết hàng, Set.
+    ◦ Biểu tượng dị ứng nhỏ.
+    ◦ Nút Thêm vào giỏ; món hết hàng thì nút bị khóa và ghi “Hết hàng hôm nay”.
+• Mở nhanh chi tiết món: bấm vào món để xem cửa sổ chi tiết (ảnh lớn, mô tả đầy đủ, thành phần, dị ứng, khẩu phần, nút thêm vào giỏ, ô ghi chú).
+• Nhắc nhở hiển thị: dòng chú thích cuối trang “Bánh được nướng mỗi ngày, số lượng có hạn. Có thể hết hàng vào buổi chiều.”
+3.3. Chi tiết món
+Mục
+Nội dung
+Ảnh
+Ảnh chính + tối đa 3 ảnh phụ
+Tên
+Tên gốc, tên tiếng Anh/tiếng Việt
+Mô tả
+2–4 câu mô tả hương vị, nguyên liệu
+Giá
+Giá gốc, giá khuyến mãi (nếu có)
+Tùy chọn
+Đồ uống: Nóng/Lạnh, size, mức đường/đá. Bánh: số lượng, có thể thêm nến/thiệp (bánh sinh nhật)
+Dị ứng
+Gluten, sữa, trứng, hạt, …
+Bảo quản
+Dùng trong ngày / bảo quản lạnh / hâm nóng
+Giao hàng
+Có giao / Chỉ dùng tại tiệm
+Ghi chú
+Ô nhập tối đa 200 ký tự
+Món gợi ý
+3–4 món thường mua kèm (ví dụ croissant → café crème)
+3.4. Trang Đặt bàn
+Không cần chọn khu vực ngồi (theo yêu cầu).
+Các trường: Họ tên (bắt buộc) · Số điện thoại (bắt buộc) · Email (tùy chọn) · Ngày · Giờ · Số người (1–20) · Ghi chú (sinh nhật, ghế em bé, dị ứng…).
+Quy tắc:
+• Ngày không được trong quá khứ; giờ nằm trong giờ mở cửa; có thể đặt tối đa X ngày trước (cấu hình).
+• Đặt từ một số người nhất định trở lên (ví dụ trên 10 người) hiển thị lời nhắc “vui lòng gọi điện để xác nhận”.
+• Giới hạn số bàn/lượt theo khung giờ (cấu hình trong quản trị) để tránh đặt vượt công suất.
+• Chống gửi trùng: không cho gửi hai lần liên tiếp cùng số điện thoại, cùng giờ.
+Sau khi gửi: hiển thị trang xác nhận với mã đặt bàn (ví dụ BK-240612-007), trạng thái Chờ xác nhận, tóm tắt thông tin, nút Thêm vào lịch, Chỉ đường, Gọi tiệm. Khi chủ tiệm xác nhận, khách nhận tin nhắn/email (nếu có thông tin).
+3.5. Trang Đặt bánh trước / Hộp quà / Combo
+• Giới thiệu các loại: bánh sinh nhật, hộp quà, combo sáng (Petit-déjeuner), set trà chiều (Afternoon Tea), bánh mùa lễ (Noël, Galette des Rois, Valentine, Trung thu…), đặt số lượng lớn cho công ty/sự kiện.
+• Form đặt trước: họ tên, SĐT, email, loại sản phẩm, số lượng, ngày giờ nhận (cách ngày đặt tối thiểu 24–48 giờ, cấu hình), hình thức nhận (tại tiệm / giao), ngân sách dự kiến, nội dung ghi trên bánh, ghi chú, tải ảnh tham khảo (tối đa 3 ảnh).
+• Quy trình hiển thị: Gửi yêu cầu → Tiệm liên hệ báo giá → Khách đặt cọc (bắt buộc, [__]% báo giá) → Xác nhận → Giao/nhận.
+• Có nút Nhắn Zalo tư vấn và Gọi ngay.
+3.6. Trang Khuyến mãi & Tin tức
+Lấy ý tưởng từ trang “Tin Tức & Khuyến Mãi” của hakyo.vn.
+• Danh sách bài viết dạng thẻ: ảnh bìa, tiêu đề, ngày đăng, nhãn (Khuyến mãi / Tin tức / Sản phẩm mới / Sự kiện), đoạn mở đầu.
+• Lọc theo nhãn.
+• Chi tiết bài: tiêu đề, ngày đăng, nội dung có ảnh, nút Đặt ngay / Xem thực đơn ở cuối bài, khối bên phải thông tin tiệm (địa chỉ, giờ mở cửa, mạng xã hội), nút chia sẻ.
+• Khuyến mãi: hiển thị thời hạn (từ ngày – đến ngày), điều kiện áp dụng, mã giảm giá (nếu có) kèm nút Sao chép mã; khuyến mãi hết hạn tự động ẩn khỏi danh sách đang chạy.
+• Thêm dữ liệu cấu trúc cho bài viết để hỗ trợ tìm kiếm Google (SEO).
+3.7. Trang Giới thiệu / Câu chuyện
+• Câu chuyện thương hiệu, nguồn cảm hứng từ boulangerie Pháp.
+• Nghề làm bánh thủ công: bột, men, bơ, thời gian ủ, giờ ra lò trong ngày.
+• Giá trị: nguyên liệu tự nhiên, nướng mỗi ngày, không dùng chất bảo quản (chỉ ghi nếu đúng thực tế).
+• Giới thiệu đội ngũ (thợ làm bánh, barista), tối đa 3–5 người.
+• Mốc thời gian của tiệm (tùy chọn).
+• Giải thưởng / báo chí nhắc đến (nếu có).
+3.8. Trang Cửa hàng
+• Địa chỉ đầy đủ, bản đồ nhúng, nút Chỉ đường (mở Google Maps).
+• Giờ mở cửa từng ngày trong tuần, giờ lễ/Tết (nội dung do quản trị chỉnh).
+• Điện thoại, email, Zalo, mạng xã hội.
+• Ảnh mặt tiền để khách dễ nhận biết, hướng dẫn gửi xe (nếu có).
+• Nếu có nhiều chi nhánh: danh sách chi nhánh, mỗi chi nhánh có thẻ riêng (địa chỉ, giờ, số điện thoại, nút chỉ đường). (Hiện giả định 1 cửa hàng; cần bạn xác nhận.)
+3.9. Trang Gallery
+• Lưới ảnh theo nhóm: Bánh · Đồ uống · Không gian · Hậu trường làm bánh.
+• Xem ảnh lớn, chuyển ảnh trái/phải.
+• Ảnh nén WebP, tải dần khi cuộn (lazy-load), có mô tả ảnh (alt).
+• Có thể nhúng ảnh Instagram (tùy chọn).
+3.10. Trang Liên hệ
+• Form: họ tên, SĐT/email, chủ đề (Góp ý, Hợp tác, Đặt số lượng lớn, Khác), nội dung.
+• Thông tin liên hệ, giờ làm việc, bản đồ.
+• Liên kết nhanh: Gọi · Zalo · Facebook · Instagram · Email.
+• Gửi thành công hiển thị thông báo, chủ tiệm nhận thông báo trong trang quản trị.
+3.11. Cụm nút liên hệ nổi (tham khảo hakyo.vn)
+Cột nút cố định ở cạnh màn hình, hiển thị mọi trang:
+Nút
+Hành động
+Chỉ đường
+Mở Google Maps tới tiệm
+Gọi
+Gọi số hotline
+Zalo
+Mở cuộc trò chuyện Zalo của tiệm
+Facebook Messenger
+Mở Messenger của fanpage
+Ghi chú: hakyo.vn có 6 nút (cả Viber, WhatsApp). Với tiệm trong nước, nên giữ 4 nút trên cho gọn; chỉ thêm WhatsApp nếu có nhiều khách quốc tế.
+Trên điện thoại hiển thị thanh nút cố định phía dưới: Đặt bàn · Giỏ hàng · Gọi.
+3.12. Footer
+• Logo, mô tả 1–2 dòng về tiệm.
+• Địa chỉ, giờ hoạt động, hotline, email.
+• Biểu tượng mạng xã hội: Facebook, Instagram, YouTube/TikTok (theo thực tế).
+• Liên kết nhanh: Thực đơn, Đặt bàn, Khuyến mãi, Giới thiệu, Gallery, Tuyển dụng.
+• Liên kết chính sách: Giao hàng, Đổi trả/hủy đơn, Bảo mật, Điều khoản.
+• Ô đăng ký nhận tin (email) kèm tick đồng ý nhận thông tin.
+• Dòng bản quyền, phương thức thanh toán được chấp nhận.
+3.13. Trang Tuyển dụng
+Tham khảo cách trình bày của poster tuyển dụng Artemis Pastry (vị trí, thu nhập, yêu cầu, quyền lợi, cách ứng tuyển).
+• Danh sách vị trí đang tuyển dạng thẻ: tên vị trí (ví dụ Phục vụ/Thu ngân, Barista, Thợ làm bánh, Phụ bếp, Shipper), hình thức (Full-time / Part-time / Thời vụ), nơi làm việc (cửa hàng duy nhất), mức thu nhập hoặc “Thỏa thuận”, hạn nộp hồ sơ, trạng thái Đang tuyển / Đã đủ.
+• Chi tiết vị trí: mô tả công việc, yêu cầu (độ tuổi, kinh nghiệm, khả năng sắp xếp ca), quyền lợi, ca làm việc, cách ứng tuyển.
+• Khối “Vì sao làm tại COFFEE & BAKERY”: 3–4 ý ngắn và ảnh đội ngũ/không gian.
+• Form ứng tuyển: họ tên*, số điện thoại*, email, vị trí ứng tuyển* (chọn từ các vị trí đang mở), xác nhận đủ 18 tuổi*, ca có thể làm (sáng / chiều / tối / cuối tuần, chọn nhiều), kinh nghiệm (ô ngắn), giới thiệu bản thân (tối đa 500 ký tự), tải CV (PDF/DOC/DOCX, tối đa 5 MB, không bắt buộc), ô đồng ý cho tiệm lưu và xử lý thông tin.
+• Sau khi gửi: trang xác nhận có mã hồ sơ (ví dụ UV-240612-003) và thông báo tiệm sẽ liên hệ qua số điện thoại.
+• Chống gửi trùng: cùng số điện thoại và cùng vị trí trong 7 ngày chỉ nhận một hồ sơ.
+• Vị trí đã đủ hiển thị mờ hoặc ẩn; có nút Nhắn Zalo để ứng viên hỏi thêm.
+• Khi có vị trí đang mở, trang chủ hiện một dòng nhỏ “Chúng tôi đang tuyển” dẫn tới trang này (tùy chọn).
+4. Giỏ hàng và đặt hàng
+4.1. Giỏ hàng (ngăn kéo bên phải, không chuyển trang)
+• Danh sách món: ảnh nhỏ, tên, tùy chọn đã chọn (nóng/lạnh, size…), đơn giá, thành tiền.
+• Tăng / giảm số lượng; giảm về 0 thì hỏi xóa món; nút Xóa từng món; nút Xóa toàn bộ giỏ.
+• Ghi chú cho từng món (ví dụ “ít đường”, “không hạt”, “cắt đôi”) và ghi chú chung cho đơn.
+• Ô nhập mã giảm giá, hiển thị số tiền giảm.
+• Tạm tính, phí giao (miễn phí), tổng cộng.
+• Cảnh báo khi: món hết hàng sau khi thêm, món chỉ dùng tại tiệm nhưng khách chọn giao, địa chỉ nằm ngoài khu vực phục vụ.
+• Lưu giỏ hàng khi tải lại trang hoặc đóng trình duyệt (lưu trên thiết bị, giữ tối đa 7 ngày).
+• Nút Tiếp tục đặt hàng dẫn tới thanh toán; giỏ trống hiển thị gợi ý món nổi bật.
+4.2. Quy trình đặt hàng (checkout)
+Một trang gọn, ba bước hiển thị chung:
+Bước 1 — Thông tin khách: Họ tên, SĐT (kiểm tra định dạng số Việt Nam), email (tùy chọn). Không bắt buộc tạo tài khoản.
+Bước 2 — Hình thức nhận hàng: Lấy tại tiệm hoặc Giao tận nơi.
+• Lấy tại tiệm: chọn ngày và giờ nhận (khung 15–30 phút, chỉ trong giờ mở cửa, cộng thời gian chuẩn bị tối thiểu).
+• Giao tận nơi: nhập địa chỉ (đường, phường/xã, quận/huyện, thành phố), ghi chú cho shipper, chọn giao ngay hoặc hẹn giờ giao. Chi tiết xem mục 5.
+Bước 3 — Thanh toán và xác nhận: chọn phương thức thanh toán (mục 6), xem lại đơn, tick đồng ý chính sách, bấm Đặt hàng.
+4.3. Sau khi đặt hàng
+• Trang Xác nhận đơn: mã đơn (ví dụ DH-240612-015), danh sách món, hình thức nhận, giờ nhận/giao dự kiến, tổng tiền, trạng thái thanh toán.
+• Theo dõi đơn bằng mã đơn + số điện thoại, hiển thị trạng thái: Mới → Đã xác nhận → Đang làm → Sẵn sàng → Đang giao → Hoàn tất (hoặc Đã hủy).
+• Thông báo cho khách khi trạng thái đổi (qua SMS/Zalo/email nếu có, hoặc ít nhất qua trang theo dõi đơn).
+• Nút Đặt lại đơn này cho lần sau.
+4.4. Quy định đặt hàng cần cấu hình được
+Quy định
+Mô tả
+Thời gian chuẩn bị tối thiểu
+Ví dụ 20–30 phút cho món có sẵn, 24–48 giờ cho bánh đặt trước
+Giờ nhận hàng
+Nằm trong giờ mở cửa, cách giờ đóng cửa ít nhất 30 phút
+Giới hạn số lượng
+Số lượng tối đa mỗi món/đơn, số đơn tối đa mỗi khung giờ
+Hủy đơn
+Khách hủy trong bao lâu, điều kiện hoàn tiền
+Món chỉ có tại tiệm
+Món không thể giao, bị chặn khi chọn giao hàng
+5. Giao hàng (ship)
+Giao hàng do shipper của tiệm thực hiện và miễn phí giao hàng (freeship) với mọi đơn trong khu vực phục vụ. Các thông số còn trống cần chủ tiệm điền.
+5.1. Hình thức giao
+Hình thức
+Mô tả
+Lấy tại tiệm
+Miễn phí, chọn giờ nhận
+Giao tận nơi bằng shipper của tiệm
+Miễn phí giao hàng, trong khu vực phục vụ [__] km quanh tiệm; không thuê đơn vị giao hàng bên ngoài
+5.2. Phí giao hàng (freeship)
+Mọi đơn giao tận nơi trong khu vực phục vụ đều miễn phí giao hàng; không có bảng phí theo khoảng cách hay theo quận. Phí giao hiển thị là 0 ở giỏ hàng và trên đơn. Trường phí giao vẫn được lưu (bằng 0) để sau này bật phí nếu chủ tiệm muốn.
+Kèm theo:
+• Khu vực phục vụ: bán kính tối đa [__] km quanh tiệm hoặc danh sách phường/quận; chủ tiệm chỉnh trong cài đặt.
+• Đơn tối thiểu để được giao: [__] USD (để trống nếu không áp dụng).
+• Ngoài khu vực phục vụ: hiện thông báo “Hiện chưa giao đến khu vực này, vui lòng chọn lấy tại tiệm hoặc liên hệ Zalo”.
+• Công suất: số đơn giao tối đa mỗi khung giờ phụ thuộc số shipper của tiệm (khai báo trong cài đặt giao hàng).
+5.3. Thời gian và khung giờ giao
+• Giờ giao hàng: [] đến [] (thường ngắn hơn giờ mở cửa).
+• Thời gian chuẩn bị + thời gian giao dự kiến hiển thị trước khi khách đặt.
+• Cho phép giao ngay (giờ dự kiến tính tự động) hoặc hẹn giờ theo khung 30 phút.
+• Đơn hẹn giờ cần đặt trước tối thiểu [__] phút.
+5.4. Kiểm tra địa chỉ
+• Địa chỉ nhập theo ô riêng (số nhà/đường, phường, quận, thành phố); gợi ý địa chỉ khi gõ (nếu tích hợp bản đồ).
+• Phát hiện khu vực ngoài vùng giao và báo ngay.
+• Lưu địa chỉ gần nhất trên thiết bị cho lần đặt sau.
+5.5. Món và đóng gói khi giao
+• Đánh dấu từng món: Giao được / Chỉ dùng tại tiệm. Gợi ý chỉ dùng tại tiệm: Crème brûlée, Eton Mess, Clafoutis nóng, Sticky Toffee Pudding, Apple Crumble nóng, Afternoon Tea.
+• Đồ uống lạnh/nóng đóng gói riêng, lưu ý đá tan khi giao xa.
+• Bánh kem, bánh nhiều lớp cần hộp cứng; hộp quà cần túi giấy và dây ruy-băng (tùy chọn).
+• Ghi chú trên đơn cho bếp và shipper: “Hàng dễ vỡ”, “Giữ lạnh”.
+5.6. Chính sách giao hàng
+Trang chính sách cần ghi rõ: khu vực phục vụ, chính sách miễn phí giao hàng, thời gian giao, xử lý khi giao chậm hoặc bánh bị hỏng khi vận chuyển, hủy đơn khi shipper đã nhận hàng, thông tin liên hệ khi có sự cố.
+5.7. Trạng thái giao hàng (trong quản trị)
+Sẵn sàng giao → Đã giao cho shipper (chọn shipper của tiệm trong danh sách tài khoản có vai trò Shipper) → Đang giao → Đã giao thành công / Giao thất bại (ghi lý do). Shipper chỉ thấy các đơn được gán cho mình và tự cập nhật trạng thái giao.
+6. Thanh toán
+Phiên bản đầu chấp nhận mọi phương thức thanh toán, trừ ghi nợ / trả sau:
+Phương thức
+Ghi chú
+Tiền mặt (khi nhận hàng hoặc tại quầy)
+Khách trả cho shipper hoặc tại quầy; nhân viên bấm xác nhận đã thu tiền
+Chuyển khoản ngân hàng bằng mã QR
+Hiển thị mã QR có sẵn số tiền, nội dung chuyển khoản = mã đơn; chủ tiệm bấm xác nhận đã nhận tiền trong quản trị
+Ví điện tử (MoMo, ZaloPay, VNPay…)
+Cần đăng ký tài khoản ví/cổng thanh toán doanh nghiệp
+Thẻ Visa/Mastercard
+Thanh toán qua cổng thanh toán; website không lưu số thẻ
+Không áp dụng
+Ghi nợ, trả sau, mua trước trả sau
+Quy tắc:
+• Trạng thái thanh toán riêng: Chưa thanh toán / Chờ đối soát / Đã thanh toán / Đã hoàn tiền.
+• Đơn đặt trước (bánh sinh nhật, hộp quà, số lượng lớn) bắt buộc đặt cọc []% giá trị đơn; tiệm chỉ xác nhận làm khi cọc đã được ghi nhận, phần còn lại thanh toán khi nhận. Chính sách hoàn hoặc mất cọc khi hủy: [].
+• Không lưu thông tin thẻ trên website; chỉ chuyển sang cổng thanh toán.
+• Có biên nhận gửi email nếu khách cung cấp email.
+• Tiền tệ: giá hiển thị bằng USD ($), 2 chữ số thập phân. QR ngân hàng và ví điện tử Việt Nam thu bằng VND nên chủ tiệm nhập tỷ giá USD→VND trong cài đặt; số VND quy đổi hiện ở bước thanh toán và được lưu theo tỷ giá tại thời điểm đặt. Lưu ý: niêm yết giá và thu tiền bằng ngoại tệ trong nước có thể bị hạn chế theo quy định hiện hành tại Việt Nam, nên hỏi kế toán hoặc luật sư trước khi ra mắt; cài đặt cho phép đổi sang hiển thị VND hoặc hiển thị song song.
+7. Trang quản trị (Admin)
+7.1. Đăng nhập bằng tài khoản Google (bắt buộc)
+• Mọi trang quản trị bắt buộc đăng nhập; chưa đăng nhập sẽ bị chuyển về trang đăng nhập, kể cả khi gõ đường dẫn trực tiếp.
+• Chỉ có một cách đăng nhập: nút “Đăng nhập bằng Google”. Không có mật khẩu riêng, không có “quên mật khẩu”; website không lưu mật khẩu.
+• Lần đăng nhập đầu tiên: tài khoản Google đó được tự động ghi nhận là Chủ tiệm (tài khoản của bạn). Sau khi ghi nhận, cơ chế này tắt vĩnh viễn; người đăng nhập sau không thể tự trở thành chủ. Chủ tiệm nên đăng nhập ngay sau khi website được đưa lên mạng, trước khi công bố địa chỉ, để không ai khác đăng nhập trước. Cách an toàn hơn: bên làm kỹ thuật cấu hình sẵn email Google của Chủ tiệm.
+• Người khác (quản lý, nhân viên, shipper) chỉ vào được khi Chủ tiệm thêm email Google của họ trong mục Tài khoản và gán vai trò. Email không có trong danh sách sẽ thấy thông báo “Tài khoản này chưa được cấp quyền”.
+• Quyền được kiểm tra ở phía máy chủ, không chỉ ẩn nút trên giao diện.
+• Tự đăng xuất sau 30 phút không thao tác; có nút Đăng xuất; thu hồi quyền một tài khoản có hiệu lực ngay.
+• Khuyến nghị bật xác minh 2 bước cho tài khoản Google của Chủ tiệm.
+• Trang quản trị không xuất hiện trên Google (chặn index).
+Vai trò
+Quyền
+Chủ tiệm
+Toàn quyền, gồm tài khoản, logo, thanh toán và cài đặt
+Quản lý
+Món, đơn, đặt bàn, khuyến mãi, tin tức, tuyển dụng; không đổi tài khoản và cài đặt thanh toán
+Nhân viên
+Chỉ xem và cập nhật trạng thái đơn, đặt bàn
+Shipper
+Chỉ thấy đơn giao được gán cho mình và cập nhật trạng thái giao
+7.2. Tổng quan
+• Số đơn hôm nay, doanh thu hôm nay, đơn chờ xử lý, số bàn đặt hôm nay.
+• Danh sách 5 đơn mới nhất và 5 đặt bàn sắp tới.
+• Món bán chạy trong tuần, món đang hết hàng.
+• Biểu đồ đơn/doanh thu 7 ngày gần nhất.
+7.3. Quản lý đơn hàng (thời gian thực)
+• Đơn mới tự xuất hiện trong danh sách không cần tải lại trang, kèm âm báo, huy hiệu số đơn chưa xử lý trên menu và trên tiêu đề tab trình duyệt.
+• Mỗi dòng: mã đơn, giờ đặt, tên khách, SĐT, hình thức nhận (tại tiệm/giao), giờ nhận hoặc giờ giao, tổng tiền, trạng thái thanh toán, trạng thái đơn.
+• Bộ lọc: theo trạng thái, hình thức nhận, ngày, trạng thái thanh toán; ô tìm theo mã đơn/tên/SĐT.
+• Chi tiết đơn: danh sách món kèm tùy chọn và ghi chú, ghi chú chung, địa chỉ giao, phí giao, mã giảm giá đã dùng, lịch sử đổi trạng thái (ai đổi, lúc nào).
+• Đổi trạng thái: Mới → Đã xác nhận → Đang làm → Sẵn sàng → Đang giao (nếu giao) → Hoàn tất; hoặc Đã hủy (bắt buộc ghi lý do).
+• Thanh toán: nút “Xác nhận đã nhận tiền”, ghi phương thức thực nhận.
+• In phiếu: phiếu bếp (món + ghi chú) và hóa đơn/biên nhận.
+• Ghi chú nội bộ (khách không thấy).
+• Xuất danh sách đơn ra file CSV/Excel theo khoảng ngày.
+• Cảnh báo đơn chờ xác nhận quá [__] phút.
+7.4. Quản lý đặt bàn (thời gian thực)
+• Danh sách đặt bàn mới hiện ngay lập tức, kèm âm báo và huy hiệu số.
+• Chế độ xem: dạng danh sách và dạng lịch theo ngày (nhóm theo khung giờ).
+• Thông tin: mã, tên, SĐT, ngày, giờ, số người, ghi chú, giờ tạo.
+• Trạng thái: Chờ xác nhận → Đã xác nhận → Đã đến / Không đến / Đã hủy.
+• Nút Xác nhận, Từ chối (kèm lý do), Gọi khách, Nhắn Zalo.
+• Cảnh báo khi một khung giờ đã gần kín sức chứa.
+• Cấu hình: sức chứa tối đa mỗi khung giờ, số ngày được đặt trước, ngày nghỉ không nhận đặt bàn.
+7.5. Quản lý món
+Bảng danh sách món
+• Cột: ô chọn, ảnh nhỏ, tên, danh mục, nguồn (Pháp/Anh), giá, nhãn, tình trạng (còn/hết hàng), hiển thị (hiện/ẩn), hành động.
+• Ô chọn từng món và ô “Chọn tất cả” ở đầu cột. Khi chỉ chọn một phần, ô tổng hiển thị trạng thái lưng chừng. “Chọn tất cả” áp dụng cho các dòng đang hiển thị theo bộ lọc/trang; có tùy chọn “Chọn toàn bộ N món”.
+• Thanh thao tác hàng loạt hiện ra khi có món được chọn, ghi rõ “Đã chọn N món”:
+    ◦ Xóa (có hộp xác nhận nêu rõ số lượng và danh sách tên món sẽ xóa).
+    ◦ Ẩn / hiện trên website.
+    ◦ Đánh dấu hết hàng / còn hàng.
+    ◦ Đổi danh mục.
+    ◦ Gán hoặc gỡ nhãn (Mới, Best-seller, Theo mùa).
+    ◦ Điều chỉnh giá theo % hoặc số tiền cố định (có xem trước).
+    ◦ Bỏ chọn tất cả.
+• Chỉnh sửa từng món (nút Sửa mỗi dòng): mở form sửa mọi trường (xem mục 9).
+• Xóa từng món (nút Xóa mỗi dòng) có hộp xác nhận. Đề xuất xóa mềm: món vào “Thùng rác”, khôi phục được trong 30 ngày.
+• Thêm món mới: form đầy đủ, thêm ảnh bằng tải file hoặc dán link (JPG/PNG/WebP, tối đa 2 MB, hệ thống tự nén và đổi sang WebP; xem mục 7.5.1), nhập giá bằng USD, xem trước thẻ món như khách sẽ thấy.
+• Nhân bản món để tạo nhanh món tương tự.
+• Sắp xếp thứ tự hiển thị bằng kéo thả.
+• Ô tìm kiếm, bộ lọc danh mục/nguồn/tình trạng, phân trang (20–50 dòng).
+• Công tắc Hết hàng ngay trên mỗi dòng (đổi tức thì, không cần mở form).
+• Kiểm tra dữ liệu: bắt buộc có tên, danh mục, giá; giá là số không âm; tên không trùng.
+• Mọi thay đổi món hiện ngay trên website khách (hoặc sau khi nhấn Lưu).
+7.5.1. Thêm ảnh bằng file hoặc bằng link
+Áp dụng cho ảnh món (ảnh chính và ảnh phụ) và dùng chung cho logo, banner, gallery, ảnh bài viết, ảnh tuyển dụng.
+• Ô ảnh có hai tab: “Tải file lên” và “Dán link”.
+• Tải file lên: chọn file hoặc kéo thả; nhận JPG/PNG/WebP, tối đa 2 MB (ảnh lớn hơn tự nén); có xem trước, nút Đổi ảnh và Xóa ảnh.
+• Dán link: nhập địa chỉ ảnh bắt đầu bằng https://; hệ thống kiểm tra đúng là ảnh và hiện xem trước; nếu hợp lệ sẽ tải ảnh về lưu trong hệ thống của tiệm (khuyến nghị, để ảnh không mất khi trang gốc xóa hoặc đổi link).
+• Nếu không tải về được, cho chọn dùng trực tiếp link kèm cảnh báo “ảnh có thể biến mất nếu trang gốc thay đổi”.
+• Link sai, không phải ảnh, quá lớn hoặc bị chặn: báo lỗi cụ thể, không lưu.
+• Hệ thống ghi lại ảnh lấy từ file hay link (trường anh_nguon); chỉ nên dùng ảnh tiệm có quyền sử dụng.
+• Món chưa có ảnh hiển thị ảnh thay thế mặc định.
+7.5.2. Cảnh báo món trùng lặp
+• Khi nào kiểm tra: lúc thêm món mới, lúc sửa tên món và khi nhập hàng loạt. Trang Món ăn có nút “Kiểm tra món trùng” quét toàn bộ thực đơn, và hiện biểu ngữ cảnh báo ở đầu trang khi còn món trùng.
+• Cách nhận biết: so tên sau khi chuẩn hóa (không phân biệt hoa thường và dấu, bỏ khoảng trắng và ký tự thừa, ví dụ “Éclair” = “eclair”); so cả tên phụ (ví dụ “Café glacé” với “Iced Coffee”); và tên gần giống (khác 1–2 ký tự).
+• Thông báo: hộp thoại “Món này có vẻ đã có trong thực đơn”, đặt món đang tạo cạnh món đã có (ảnh nhỏ, tên, danh mục, giá, tình trạng).
+• Hai nút: Xóa và Giữ.
+    ◦ Xóa: mỗi món trong nhóm trùng có nút Xóa riêng, luôn hỏi xác nhận trước khi xóa. Xóa món đã có thì món mới được lưu thay thế; xóa món mới thì hủy việc tạo.
+    ◦ Giữ: giữ cả hai món và ghi nhớ “đã xem, không phải trùng” để không nhắc lại cho cặp này (trường trung_lap_bo_qua).
+• Hệ thống không tự động xóa món nào; quyết định luôn do người dùng bấm.
+• Món bị xóa vẫn giữ nguyên tên và giá trong các đơn cũ.
+7.6. Danh mục
+Thêm/sửa/xóa/sắp xếp danh mục (Pains, Viennoiseries, Pâtisseries, Salé, Boissons). Không cho xóa danh mục còn món; phải chuyển món sang danh mục khác trước.
+7.7. Khuyến mãi và mã giảm giá
+• Tạo mã: tên, mã (ví dụ BONJOUR10), loại (% hoặc số tiền), giá trị, đơn tối thiểu, giảm tối đa, ngày bắt đầu/kết thúc, giới hạn lượt dùng, áp dụng cho (toàn bộ / danh mục / món), hình thức nhận áp dụng, bật/tắt.
+• Khuyến mãi dạng banner: ảnh, tiêu đề, mô tả, thời hạn, nút kêu gọi hành động; hiển thị ở trang chủ và trang Khuyến mãi.
+• Xem số lượt đã dùng.
+7.8. Nội dung website
+• Tin tức/Khuyến mãi: soạn bài (tiêu đề, ảnh bìa, nội dung, nhãn, ngày đăng, trạng thái Nháp/Đã đăng), đặt lịch đăng.
+• Gallery: tải nhiều ảnh, gán nhóm, sắp xếp, xóa.
+• Đánh giá khách hàng: thêm/sửa/xóa nhận xét hiển thị trang chủ.
+• Du jour (hôm nay có gì): chọn món hiển thị theo ngày.
+• Trang Giới thiệu và Chính sách: soạn nội dung chữ và ảnh.
+• Banner trang chủ: đổi ảnh, tiêu đề, dòng phụ, nút.
+7.9. Cài đặt tiệm
+Thông tin tiệm: tên, khẩu hiệu, địa chỉ, bản đồ, hotline, email, Zalo, Messenger, mạng xã hội, giờ mở cửa từng ngày, giờ lễ/Tết và ngày nghỉ đột xuất (khi bật “Tạm nghỉ”, website chặn đặt hàng và đặt bàn, hiện thông báo), tiêu đề/mô tả SEO, bật/tắt từng nút trong cụm nút nổi.
+Logo quán (chỉnh sửa được):
+• Đổi logo bằng tải file (PNG/SVG/WebP, nền trong suốt càng tốt, tối đa 2 MB) hoặc dán link ảnh, cùng cơ chế như ảnh món (mục 7.5.1).
+• Xem trước logo ở header, footer và biểu tượng tab trình duyệt (favicon) trước khi lưu.
+• Có thể tải thêm bản logo cho nền tối và bản thu nhỏ cho điện thoại (tùy chọn).
+• Nút Khôi phục logo mặc định; khi chưa có logo, hiển thị tên “COFFEE & BAKERY” bằng chữ.
+• Logo mới cập nhật ngay trên toàn website, phiếu in và biên nhận.
+Tiền tệ: đơn vị hiển thị mặc định USD ($); tùy chọn hiển thị thêm VND; ô nhập tỷ giá USD→VND dùng khi thanh toán bằng ví hoặc QR Việt Nam.
+7.10. Cài đặt giao hàng và thanh toán
+Bật/tắt giao hàng, khu vực phục vụ (bán kính hoặc danh sách phường/quận), đơn tối thiểu (nếu có), giờ giao, thời gian chuẩn bị, số đơn tối đa mỗi khung giờ, danh sách shipper của tiệm, tỷ lệ đặt cọc cho đơn đặt trước, thông tin tài khoản ngân hàng để tạo mã QR, tỷ giá USD→VND, bật/tắt từng phương thức thanh toán. Phí giao hàng mặc định bằng 0 (miễn phí).
+7.11. Tài khoản và nhật ký
+Thêm/khóa/xóa tài khoản bằng email Google và gán vai trò (Chủ tiệm, Quản lý, Nhân viên, Shipper); không có mật khẩu để đặt lại. Nhật ký hoạt động: ai sửa/xóa món nào, đổi trạng thái đơn lúc nào, ai đăng nhập lúc nào.
+7.12. Quản lý tuyển dụng
+Tin tuyển dụng (chỉnh sửa được)
+• Thêm/sửa/xóa vị trí: tên vị trí, hình thức (Full-time / Part-time / Thời vụ), ca làm, thu nhập hoặc “Thỏa thuận”, số lượng cần tuyển, mô tả công việc, yêu cầu, quyền lợi, hạn nộp, ảnh minh họa (tải file hoặc dán link), trạng thái Đang tuyển / Tạm dừng / Đã đủ.
+• Bảng danh sách có ô chọn từng tin và “Chọn tất cả”; thao tác hàng loạt: mở/đóng tuyển, xóa (có hộp xác nhận).
+• Xem trước trang tuyển dụng như ứng viên thấy; nhân bản tin; kéo thả sắp xếp.
+• Phần giới thiệu “Vì sao làm tại COFFEE & BAKERY” và thông tin liên hệ tuyển dụng cũng sửa tại đây.
+Hồ sơ ứng viên (thời gian thực)
+• Hồ sơ mới tự hiện không cần tải lại, kèm âm báo và huy hiệu số trên menu.
+• Cột: mã hồ sơ, họ tên, số điện thoại, vị trí, ca có thể làm, ngày nộp, trạng thái.
+• Chi tiết: toàn bộ thông tin ứng viên, nút tải CV, gọi, nhắn Zalo, ghi chú nội bộ (ứng viên không thấy), lịch sử trạng thái.
+• Trạng thái: Mới → Đã xem → Hẹn phỏng vấn (chọn ngày giờ) → Nhận việc / Không phù hợp / Lưu hồ sơ.
+• Lọc theo vị trí, trạng thái, ngày; tìm theo tên hoặc số điện thoại; xuất CSV.
+• Chọn nhiều hồ sơ để đổi trạng thái hoặc xóa hàng loạt (có xác nhận).
+• Hồ sơ không trúng tuyển được đề xuất xóa sau [__] tháng; CV không công khai trên website.
+• Quyền truy cập: Chủ tiệm và Quản lý.
+8. Thực đơn đầy đủ (63 món)
+Giá để trống [__] chờ chủ tiệm điền (đơn vị USD, ví dụ $3.50). Cột “Giao” ghi Có hoặc Tại tiệm (đề xuất món nên dùng tại chỗ, có thể đổi trong quản trị).
+8.1. Pains (2 món)
+#
+Món
+Nguồn
+Mô tả
+Giá
+Giao
+1
+Baguette
+Pháp
+Bánh mì dài vỏ giòn, ruột mềm, nướng mỗi sáng
+[__]
+Có
+2
+English Muffin
+Anh
+Bánh muffin tròn dẹt, nướng ăn sáng với bơ
+[__]
+Có
+8.2. Viennoiseries (8 món)
+#
+Món
+Nguồn
+Mô tả
+Giá
+Giao
+1
+Croissant
+Pháp
+Bánh sừng bò nhiều lớp bơ, vỏ giòn ruột xốp
+[__]
+Có
+2
+Pain au chocolat
+Pháp
+Bánh ngàn lớp bơ cuộn hai thanh socola đen
+[__]
+Có
+3
+Brioche
+Pháp
+Bánh mì ngọt mềm xốp, thơm bơ và trứng
+[__]
+Có
+4
+Pain aux raisins
+Pháp
+Bánh cuộn nho khô và kem custard
+[__]
+Có
+5
+Kouign-amann
+Pháp
+Bánh bơ đường caramel hóa, đặc sản Brittany
+[__]
+Có
+6
+Palmier
+Pháp
+Bánh ngàn lớp hình trái tim, giòn tan vị caramel
+[__]
+Có
+7
+Beignet
+Pháp
+Bánh rán xốp phủ đường bột, nhân mứt hoặc kem
+[__]
+Tại tiệm
+8
+Chelsea Bun
+Anh
+Bánh cuộn vuông nho khô và quế, phủ đường
+[__]
+Có
+8.3. Pâtisseries (38 món)
+Kiểu Pháp (17 món)
+#
+Món
+Mô tả
+Giá
+Giao
+1
+Éclair
+Bánh su dài phủ socola/cà phê, nhân kem custard
+[__]
+Có
+2
+Macaron
+Bánh hạnh nhân hai lớp, nhân ganache hoặc kem bơ
+[__]
+Có
+3
+Mille-feuille
+Ngàn lớp bột giòn xen kem vani, phủ đường fondant
+[__]
+Tại tiệm
+4
+Chouquette
+Bánh su nhỏ rắc đường hạt
+[__]
+Có
+5
+Tarte Tatin
+Bánh táo caramel úp ngược, ăn nóng càng ngon
+[__]
+Tại tiệm
+6
+Madeleine
+Bánh sò nhỏ vị bơ và chanh
+[__]
+Có
+7
+Financier
+Bánh nhỏ hạnh nhân và bơ nâu, mặt giòn ruột ẩm
+[__]
+Có
+8
+Canelé
+Vỏ caramel giòn, ruột custard vani và rum
+[__]
+Có
+9
+Paris-Brest
+Vòng bánh su nhân kem praliné hạnh nhân
+[__]
+Có
+10
+Profiterole
+Bánh su nhỏ nhân kem, rưới sốt socola
+[__]
+Tại tiệm
+11
+Opera Cake
+Nhiều lớp hạnh nhân, cà phê và ganache socola
+[__]
+Có
+12
+Saint-Honoré
+Đế bột giòn, vòng su và kem chantilly caramel
+[__]
+Có
+13
+Tarte au citron
+Bánh tart chanh vàng chua dịu, vỏ bơ giòn
+[__]
+Có
+14
+Crème brûlée
+Kem trứng vani phủ lớp đường cháy giòn
+[__]
+Tại tiệm
+15
+Clafoutis
+Bánh nướng mềm kiểu flan với trái cây theo mùa
+[__]
+Tại tiệm
+16
+Galette des Rois
+Bánh ngàn lớp nhân hạnh nhân (mùa Lễ Hiển Linh)
+[__]
+Có
+17
+Religieuse
+Hai bánh su chồng, nhân kem, phủ fondant
+[__]
+Có
+Kiểu Anh (21 món)
+#
+Món
+Mô tả
+Giá
+Giao
+1
+Scones
+Bánh nướng mềm, ăn kèm kem đặc và mứt
+[__]
+Có
+2
+Shortbread
+Bánh quy bơ giòn tan kiểu Scotland
+[__]
+Có
+3
+Victoria Sponge Cake
+Bông lan hai lớp kẹp mứt dâu và kem
+[__]
+Có
+4
+Bakewell Tart
+Tart nhân hạnh nhân và mứt, phủ đường
+[__]
+Có
+5
+Sticky Toffee Pudding
+Bánh chà là ẩm dẻo, rưới sốt toffee
+[__]
+Tại tiệm
+6
+Welsh Cakes
+Bánh nhỏ nướng chảo với nho khô, đặc sản xứ Wales
+[__]
+Có
+7
+Fruit Cake
+Bánh trái cây khô thơm gia vị
+[__]
+Có
+8
+Eccles Cake
+Bánh ngàn lớp nhân nho khô và gia vị
+[__]
+Có
+9
+Battenberg Cake
+Bánh ô vuông hồng - vàng bọc marzipan
+[__]
+Có
+10
+Parkin Cake
+Bánh gừng và mật đường, mềm dẻo
+[__]
+Có
+11
+Treacle Tart
+Tart siro vàng ngọt, vỏ bơ giòn
+[__]
+Có
+12
+Apple Crumble
+Táo nướng phủ lớp bột bơ giòn, ăn nóng
+[__]
+Tại tiệm
+13
+Bread Pudding
+Pudding bánh mì, trứng sữa và nho khô
+[__]
+Có
+14
+Jam Roly-Poly
+Bánh cuộn mứt hấp, ăn kèm sốt custard
+[__]
+Tại tiệm
+15
+Lemon Drizzle Cake
+Bánh chanh ẩm mềm, tưới siro chanh
+[__]
+Có
+16
+Dundee Cake
+Bánh trái cây phủ hạnh nhân kiểu Scotland
+[__]
+Có
+17
+Madeira Cake
+Bánh bơ vị vani và chanh, kết cấu chắc mịn
+[__]
+Có
+18
+Custard Tart
+Tart nhân kem trứng, rắc nhục đậu khấu
+[__]
+Có
+19
+Banoffee Pie
+Chuối, caramel toffee và kem tươi trên đế bánh quy
+[__]
+Có
+20
+Eton Mess
+Meringue vụn, dâu tây và kem tươi
+[__]
+Tại tiệm
+21
+Rock Cakes
+Bánh nhỏ mặt sần giòn, nho khô và gia vị
+[__]
+Có
+8.4. Salé (3 món, kiểu Anh)
+#
+Món
+Mô tả
+Giá
+Giao
+1
+Meat Pie
+Bánh nướng vỏ bơ nhân thịt hầm đậm vị
+[__]
+Có (hâm nóng)
+2
+Cornish Pasty
+Bánh gấp nhân thịt bò, khoai và hành
+[__]
+Có (hâm nóng)
+3
+Sausage Roll
+Xúc xích cuộn trong bột ngàn lớp, nướng vàng
+[__]
+Có (hâm nóng)
+8.5. Boissons (12 món)
+#
+Món
+Nguồn
+Mô tả
+Tùy chọn
+Giá
+Giao
+1
+Café au lait
+Pháp
+Cà phê pha sữa nóng, nhẹ và êm
+Nóng
+[__]
+Có
+2
+Café crème
+Pháp
+Espresso với sữa nóng đánh bông
+Nóng
+[__]
+Có
+3
+Café noisette
+Pháp
+Espresso thêm một chút sữa, màu hạt phỉ
+Nóng
+[__]
+Có
+4
+Café glacé (Iced Coffee)
+Pháp
+Cà phê pha lạnh dùng với đá
+Lạnh, mức đường
+[__]
+Có
+5
+Chocolat chaud (Hot Chocolate)
+Pháp
+Socola nóng đậm đà, béo mịn
+Nóng
+[__]
+Có
+6
+Earl Grey Tea
+Anh
+Trà đen hương cam bergamot
+Nóng/Lạnh
+[__]
+Có
+7
+English Breakfast Tea
+Anh
+Trà đen đậm, hợp dùng với sữa
+Nóng, thêm sữa
+[__]
+Có
+8
+Afternoon Tea
+Anh
+Set trà chiều: trà, scone và bánh nhỏ (cần ghi rõ set gồm gì)
+Set cho 1 hoặc 2 người
+[__]
+Tại tiệm
+9
+Flat White
+Anh
+Espresso và sữa nóng mịn, vị cà phê rõ
+Nóng
+[__]
+Có
+10
+Cappuccino
+Anh
+Espresso, sữa nóng và lớp bọt dày
+Nóng
+[__]
+Có
+11
+Latte
+Anh
+Espresso nhiều sữa, nhẹ và béo
+Nóng/Lạnh
+[__]
+Có
+12
+Mocha
+Anh
+Espresso, socola và sữa nóng
+Nóng/Lạnh
+[__]
+Có
+8.6. Ghi chú về thực đơn
+• Đã gộp món trùng theo quyết định của chủ tiệm: Café glacé và Iced Coffee thành “Café glacé (Iced Coffee)”; Chocolat chaud và Hot Chocolate thành “Chocolat chaud (Hot Chocolate)”. Thực đơn còn 63 món.
+• Tên món giữ nguyên tên gốc tiếng Anh/Pháp (như danh sách trên); mô tả và giao diện bằng tiếng Việt.
+• Nhóm Pâtisseries có 38/63 món (khoảng 60%), vì vậy nên có bộ lọc phụ Pháp/Anh. Có thể tách thêm nhóm nhỏ (Tarts & Pies, Gâteaux, Puddings) nếu chủ tiệm muốn.
+• Món theo mùa hoặc theo dịp (Galette des Rois, Fruit Cake, Battenberg) nên cho phép bật/tắt hiển thị theo mùa trong quản trị.
+• Cần ghi thông tin dị ứng từng món (gluten, sữa, trứng, hạt, rượu như rum trong Canelé) trước khi mở bán.
+• Ảnh món: mỗi món một ảnh, tải file hoặc dán link (mục 7.5.1); tên file theo tên món không dấu (ví dụ croissant.webp).
+• Món trùng phát sinh sau này sẽ được trang quản trị tự phát hiện và hỏi Xóa hoặc Giữ (mục 7.5.2).
+9. Cấu trúc dữ liệu
+Mô tả các nhóm dữ liệu cần lưu. Tên trường viết không dấu để bên làm kỹ thuật dùng trực tiếp.
+9.1. File dữ liệu món (tên, mô tả, đường dẫn ảnh)
+Theo yêu cầu, món ăn nằm trong một file dữ liệu riêng, tách khỏi phần giao diện, chứa tối thiểu tên món, mô tả và đường dẫn ảnh. Bản đầy đủ gồm:
+Trường
+Ý nghĩa
+Ghi chú
+id
+Mã món duy nhất
+Ví dụ fr-01, uk-12
+ten
+Tên món
+Bắt buộc
+ten_phu
+Tên tiếng Anh/Việt phụ
+Tùy chọn
+nguon
+Pháp hoặc Anh
+Dùng cho bộ lọc phụ
+danh_muc
+Mã danh mục
+pains, viennoiserie, patisserie, sale, boissons
+mo_ta
+Mô tả 1 dòng
+Bắt buộc
+mo_ta_chi_tiet
+Mô tả dài (2–4 câu)
+Tùy chọn
+nguyen_lieu
+Thành phần chính
+Hiển thị theo kiểu thực đơn tham khảo
+gia
+Giá bán, đơn vị USD
+Số có tối đa 2 chữ số thập phân (ví dụ 3.50), để trống = chưa có giá
+gia_khuyen_mai
+Giá đang khuyến mãi
+Tùy chọn
+anh
+Đường dẫn ảnh chính
+Ví dụ img/croissant.webp
+anh_phu
+Danh sách ảnh phụ
+Tối đa 3
+nhan
+Mới / Best-seller / Theo mùa / Set
+Có thể nhiều nhãn
+con_hang
+Còn hàng hay hết
+Đúng/Sai
+hien_thi
+Hiện hoặc ẩn trên website
+Đúng/Sai
+giao_duoc
+Món có giao tận nơi không
+Đúng/Sai
+di_ung
+Danh sách chất gây dị ứng
+gluten, sữa, trứng, hạt, rượu…
+tuy_chon
+Nhóm tùy chọn (nóng/lạnh, size, mức đường)
+Kèm phụ thu nếu có
+bao_quan
+Cách bảo quản/dùng
+Ví dụ dùng trong ngày
+thu_tu
+Thứ tự hiển thị
+Số
+mon_goi_y
+Danh sách mã món gợi ý đi kèm
+Tùy chọn
+ngay_tao, ngay_sua
+Dấu thời gian
+Tự động
+anh_nguon
+Ảnh lấy từ file tải lên hay từ link
+file hoặc link; ảnh link được tải về lưu trong hệ thống
+trung_lap_bo_qua
+Danh sách mã món đã bấm “Giữ” khi hệ thống cảnh báo trùng
+Để không nhắc lại cùng một cặp
+Sáu mươi ba món ở mục 8 là dữ liệu khởi đầu của file này.
+9.2. Đơn hàng
+Trường
+Ý nghĩa
+Mã đơn
+Dạng DH-AAMMDD-STT
+Thông tin khách
+Họ tên, SĐT, email
+Hình thức nhận
+Lấy tại tiệm / Giao tận nơi
+Giờ nhận hoặc giờ giao
+Ngày và khung giờ
+Địa chỉ giao
+Đường, phường, quận, thành phố, ghi chú shipper
+Danh sách món
+Mã món, tên, tùy chọn, số lượng, đơn giá tại thời điểm đặt, ghi chú món
+Ghi chú chung
+Từ khách
+Tạm tính, phí giao, giảm giá, tổng
+Số tiền bằng USD; phí giao luôn bằng 0 (miễn phí giao hàng); kèm tỷ giá USD→VND tại thời điểm đặt nếu thanh toán bằng VND
+Mã giảm giá
+Nếu dùng
+Phương thức và trạng thái thanh toán
+Chưa thanh toán / Chờ đối soát / Đã thanh toán / Đã hoàn tiền
+Trạng thái đơn
+Mới, Đã xác nhận, Đang làm, Sẵn sàng, Đang giao, Hoàn tất, Đã hủy
+Lý do hủy
+Nếu có
+Lịch sử trạng thái
+Ai đổi, lúc nào
+Ghi chú nội bộ
+Khách không thấy
+Thời gian tạo
+Dấu thời gian
+Tiền đặt cọc
+Chỉ với đơn đặt trước: số tiền cọc và đã nhận cọc hay chưa
+Quan trọng: đơn giá lưu tại thời điểm đặt để khi đổi giá món sau này không làm sai đơn cũ.
+9.3. Đặt bàn
+Mã đặt bàn (BK-AAMMDD-STT), họ tên, SĐT, email, ngày, giờ, số người, ghi chú, trạng thái (Chờ xác nhận, Đã xác nhận, Đã đến, Không đến, Đã hủy), lý do từ chối/hủy, thời gian tạo, người xử lý. Không có trường khu vực ngồi (theo yêu cầu).
+9.4. Đặt bánh trước và liên hệ
+Cùng cấu trúc thông tin khách, thêm: loại sản phẩm, số lượng, ngày nhận, ngân sách, nội dung ghi trên bánh, ảnh tham khảo, trạng thái (Mới, Đã báo giá, Đã đặt cọc, Xác nhận, Hoàn tất, Hủy), báo giá, tiền cọc bắt buộc ([__]% báo giá), trạng thái cọc (Chưa cọc / Đã cọc / Hoàn cọc). Form liên hệ gồm họ tên, SĐT/email, chủ đề, nội dung, đã xử lý hay chưa.
+9.5. Khuyến mãi, tin tức, gallery, đánh giá
+• Khuyến mãi/mã giảm giá: tên, mã, loại, giá trị, đơn tối thiểu, giảm tối đa, thời hạn, giới hạn lượt, phạm vi áp dụng, số lượt đã dùng, bật/tắt.
+• Bài viết: tiêu đề, đường dẫn thân thiện, ảnh bìa, nội dung, nhãn, ngày đăng, trạng thái (Nháp/Đã đăng), tiêu đề và mô tả SEO.
+• Ảnh gallery: đường dẫn, nhóm, chú thích, thứ tự.
+• Đánh giá: tên người đánh giá, nội dung, số sao (tùy chọn), ngày, hiển thị hay ẩn.
+9.6. Cài đặt và tài khoản
+• Cài đặt tiệm: thông tin liên hệ, giờ mở cửa từng ngày, ngày nghỉ, trạng thái tạm nghỉ, mạng xã hội, nút nổi, quy định đặt bàn, quy định giao hàng (khu vực phục vụ, miễn phí giao), logo và favicon, tiền tệ hiển thị và tỷ giá USD→VND, tỷ lệ đặt cọc, thông tin ngân hàng.
+• Tài khoản quản trị: tên, email Google, mã định danh Google (không lưu mật khẩu), vai trò (Chủ tiệm, Quản lý, Nhân viên, Shipper), trạng thái (hoạt động/khóa), lần đăng nhập gần nhất.
+• Nhật ký hoạt động: người thực hiện, hành động, đối tượng, thời gian.
+9.7. Tuyển dụng
+• Vị trí tuyển dụng: mã, tên vị trí, hình thức (Full-time / Part-time / Thời vụ), ca làm, thu nhập hoặc “Thỏa thuận”, số lượng cần tuyển, mô tả công việc, yêu cầu, quyền lợi, hạn nộp, ảnh minh họa, trạng thái (Đang tuyển / Tạm dừng / Đã đủ), thứ tự hiển thị.
+• Hồ sơ ứng viên: mã hồ sơ (UV-AAMMDD-STT), họ tên, số điện thoại, email, vị trí ứng tuyển, xác nhận đủ 18 tuổi, ca có thể làm, kinh nghiệm, giới thiệu bản thân, đường dẫn file CV (lưu riêng, không công khai), trạng thái (Mới, Đã xem, Hẹn phỏng vấn, Nhận việc, Không phù hợp, Lưu hồ sơ), ngày giờ phỏng vấn, ghi chú nội bộ, thời gian nộp.
+• Nội dung trang Tuyển dụng: đoạn giới thiệu “Vì sao làm tại COFFEE & BAKERY”, ảnh, thông tin liên hệ tuyển dụng.
+10. Quy tắc nghiệp vụ quan trọng
+1.  Món hết hàng vẫn hiển thị nhưng không cho thêm vào giỏ. Nếu món trong giỏ bị đánh dấu hết hàng, giỏ báo lỗi trước khi đặt.
+2.  Kiểm tra lại giá và tình trạng hàng ở máy chủ khi đặt đơn; không tin giá do trình duyệt gửi lên.
+3.  Giờ mở cửa quyết định các giờ nhận hàng, giờ giao và giờ đặt bàn hợp lệ. Khi bật “Tạm nghỉ” toàn bộ đặt hàng và đặt bàn bị chặn.
+4.  Giờ trong ngày: dùng múi giờ Việt Nam (UTC+7) cho mọi tính toán.
+5.  Trùng đơn: chặn bấm Đặt hàng nhiều lần liên tiếp (nút bị khóa khi đang gửi).
+6.  Hủy đơn: chỉ cho khách hủy khi đơn chưa sang trạng thái Đang làm; sau đó phải liên hệ tiệm.
+7.  Mã giảm giá: kiểm tra hạn dùng, đơn tối thiểu, số lượt, phạm vi áp dụng; mỗi đơn dùng một mã.
+8.  Xóa món: món đã có trong đơn cũ vẫn giữ tên và giá trong lịch sử đơn dù món bị xóa.
+9.  Xóa hàng loạt: luôn có hộp xác nhận ghi số lượng món sẽ xóa; không xóa khi chưa xác nhận.
+10.  Làm tròn tiền: hiển thị USD với 2 chữ số thập phân; số tiền VND quy đổi (nếu có) làm tròn đến đồng.
+Quy tắc bổ sung (theo các quyết định mới):
+• Đơn giao tận nơi luôn miễn phí giao hàng; phí giao lưu bằng 0.
+• Đơn đặt trước chỉ chuyển sang “Đã xác nhận” sau khi cọc được ghi nhận.
+• Món trùng bị cảnh báo khi tạo (mục 7.5.2); chọn Xóa hoặc Giữ, hệ thống không tự xóa.
+• Ảnh bằng link được tải về và lưu trong hệ thống; link hỏng sau này không làm mất ảnh món.
+• Đăng nhập chỉ qua Google; quyền tính theo email trong danh sách tài khoản.
+• Giá hiển thị bằng USD; thanh toán bằng VND dùng tỷ giá lưu theo thời điểm đặt.
+• Hồ sơ ứng viên chứa dữ liệu cá nhân, chỉ vai trò Chủ tiệm và Quản lý xem được.
+11. Yêu cầu phi chức năng
+11.1. Hiển thị và tương thích
+• Dùng tốt trên điện thoại (ưu tiên), máy tính bảng và máy tính. Phần lớn khách đặt bằng điện thoại nên mọi thao tác chính phải làm được bằng một tay.
+• Hỗ trợ các trình duyệt phổ biến bản mới (Chrome, Safari, Edge, Firefox) và Safari trên iPhone.
+• Trang quản trị dùng tốt trên máy tính và tablet; trên điện thoại ít nhất xem và đổi trạng thái đơn, đặt bàn được.
+11.2. Tốc độ
+• Trang chủ tải trong dưới 3 giây trên mạng 4G.
+• Ảnh nén WebP, có nhiều kích cỡ, tải dần khi cuộn (lazy-load); ảnh đầu trang tải ưu tiên.
+• Tìm kiếm và lọc thực đơn phản hồi tức thì (dưới 0,3 giây).
+11.3. SEO
+• Mỗi trang có tiêu đề, mô tả, đường dẫn thân thiện, thẻ chia sẻ mạng xã hội (ảnh, tiêu đề).
+• Dữ liệu có cấu trúc cho tiệm bánh (Bakery/Restaurant: địa chỉ, giờ mở cửa, điện thoại) và cho bài viết, món ăn.
+• Mọi ảnh có mô tả alt bằng chữ.
+• Sơ đồ trang (sitemap) và file hướng dẫn công cụ tìm kiếm; đăng ký Google Business Profile là việc nên làm song song.
+11.4. Ngôn ngữ
+Giao diện và nội dung bằng tiếng Việt. Tên món giữ nguyên tên gốc tiếng Anh/Pháp (ví dụ Croissant, Éclair, Flat White); mô tả món bằng tiếng Việt. Phiên bản đầu không có bản tiếng Anh; cấu trúc dữ liệu vẫn nên chừa chỗ cho bản dịch để thêm sau.
+11.5. Dễ tiếp cận
+Tương phản chữ đủ đọc, cỡ chữ không nhỏ hơn 16px cho nội dung chính, nút bấm đủ lớn trên điện thoại, dùng được bằng bàn phím, ảnh có mô tả thay thế, thông báo lỗi biểu mẫu rõ ràng.
+11.6. Bảo mật
+• Toàn bộ website dùng HTTPS.
+• Xác thực và phân quyền kiểm tra ở phía máy chủ, không chỉ ẩn nút trên giao diện.
+• Không lưu mật khẩu (đăng nhập bằng Google); khóa API/khóa kết nối không đặt trong mã gửi xuống trình duyệt.
+• Chống gửi biểu mẫu rác (giới hạn tần suất, ô bẫy hoặc xác minh người dùng).
+• Kiểm tra và làm sạch mọi dữ liệu người dùng nhập; giới hạn loại và dung lượng ảnh tải lên; ảnh dán bằng link chỉ nhận địa chỉ https, kiểm tra đúng là ảnh, giới hạn dung lượng và chặn địa chỉ nội bộ trước khi tải về; CV ứng viên chỉ nhận PDF/DOC/DOCX tối đa 5 MB.
+• Không lưu số thẻ thanh toán.
+• Sao lưu dữ liệu tự động hằng ngày và có cách khôi phục.
+11.7. Dữ liệu cá nhân
+Website thu thập tên, số điện thoại, địa chỉ của khách và hồ sơ, CV của ứng viên. Cần có trang Chính sách bảo mật nêu mục đích, thời gian lưu và quyền của khách (xem, sửa, xóa), kèm ô đồng ý khi gửi biểu mẫu và đăng ký nhận tin. Nên đối chiếu quy định bảo vệ dữ liệu cá nhân hiện hành tại Việt Nam trước khi ra mắt.
+11.8. Thông báo
+• Cho chủ tiệm (kênh duy nhất là trang quản trị): đơn mới, đặt bàn mới, đơn đặt trước, liên hệ và hồ sơ ứng viên hiện ngay kèm âm báo, huy hiệu số trên menu và số mục chưa xử lý trên tiêu đề tab. Lưu ý: nếu không ai mở trang quản trị thì sẽ không nghe thấy thông báo, nên để sẵn một thiết bị mở trang này trong giờ mở cửa. Có thể thêm thông báo đẩy hoặc Zalo ở giai đoạn sau.
+• Cho khách: trang xác nhận và trang theo dõi đơn (tra bằng mã đơn và số điện thoại); biên nhận qua email nếu khách nhập email.
+11.9. Gợi ý công nghệ (để bên xây dựng cân nhắc)
+Nhu cầu cốt lõi là cơ sở dữ liệu cập nhật thời gian thực, đăng nhập quản trị bằng tài khoản Google, lưu ảnh. Các dịch vụ dạng nền tảng có sẵn các thành phần này (ví dụ Firebase với Authentication, Firestore và Storage, hoặc Supabase) giúp làm nhanh và gọn mà không cần tự dựng máy chủ. Phần giao diện có thể là website tĩnh dùng HTML/CSS/JavaScript hoặc một framework hiện đại. Quyết định cuối cùng thuộc về bên làm kỹ thuật, miễn đáp ứng các yêu cầu bảo mật ở mục 11.6.
+12. Thông tin chủ tiệm cần cung cấp
+Thương hiệu và liên hệ
+[ ] Tên tiệm chính thức, khẩu hiệu, logo (file gốc)
+[ ] Địa chỉ đầy đủ (số nhà, đường, phường, quận, thành phố)
+[ ] Giờ mở cửa từng ngày trong tuần, ngày nghỉ, giờ lễ/Tết
+[ ] Số hotline, email, Zalo, Messenger, các trang mạng xã hội (liên kết)
+[ ] Một hay nhiều cửa hàng?
+Thực đơn
+[ ] Giá từng món (63 món, bằng USD)
+[ ] Ảnh từng món (tên file theo tên món)
+[ ] Dị ứng và thành phần chính của từng món
+[ ] Món nào chỉ dùng tại tiệm, món nào giao được
+[ ] Tùy chọn đồ uống: nóng/lạnh, size, mức đường, phụ thu
+[ ] Afternoon Tea gồm những gì, giá một/hai người
+[ ] Xác nhận tên hiển thị sau khi gộp: “Café glacé (Iced Coffee)” và “Chocolat chaud (Hot Chocolate)”
+[ ] Hộp quà/combo/món theo mùa muốn bán
+Giao hàng và thanh toán
+[ ] Bán kính hoặc danh sách phường/quận thuộc khu vực phục vụ của shipper tiệm
+[ ] Danh sách shipper của tiệm (tên, email Google nếu họ dùng trang quản trị)
+[ ] Đơn tối thiểu để được giao (nếu muốn áp dụng; mặc định không có)
+[ ] Giờ giao hàng, thời gian chuẩn bị, số đơn tối đa mỗi khung giờ
+[ ] Phương thức thanh toán đã chốt: tiền mặt, QR ngân hàng, ví điện tử, thẻ (không ghi nợ)
+[ ] Thông tin tài khoản ngân hàng để tạo mã QR; tài khoản ví/cổng thanh toán
+[ ] Tỷ giá USD→VND dùng cho thanh toán bằng VND
+[ ] Tỷ lệ đặt cọc cho đơn đặt trước và chính sách hoàn/mất cọc
+Đặt bàn
+[ ] Sức chứa tối đa mỗi khung giờ, số người tối đa mỗi lần đặt
+[ ] Đặt trước tối đa bao nhiêu ngày; có giữ bàn bao lâu
+Nội dung
+[ ] Câu chuyện thương hiệu, giới thiệu đội ngũ
+[ ] Ảnh không gian, ảnh làm bánh, ảnh gallery
+[ ] Nội dung chính sách (giao hàng, đổi trả/hủy, bảo mật, điều khoản)
+[ ] Đánh giá khách hàng thật (xin phép người đánh giá)
+[ ] Bài tuyển dụng (nếu có)
+Quản trị
+[ ] Email Google của Chủ tiệm (để đăng nhập lần đầu) và của từng người dùng quản trị, kèm vai trò
+[ ] Thiết bị để mở sẵn trang quản trị trong giờ mở cửa nhằm nhận thông báo đơn
+Tuyển dụng
+[ ] Các vị trí đang tuyển, số lượng, ca làm, thu nhập, yêu cầu, quyền lợi
+[ ] Ảnh đội ngũ/không gian dùng cho trang tuyển dụng
+[ ] Người phụ trách nhận hồ sơ và hẹn phỏng vấn
+[ ] Thời gian lưu hồ sơ ứng viên không trúng tuyển
+13. Lộ trình triển khai đề xuất
+Giai đoạn
+Nội dung
+Kết quả
+1. Nền tảng
+Cấu trúc dữ liệu, file món (63 món, giá USD), đăng nhập Google (lần đầu = Chủ tiệm), logo quán, quản lý món (chọn từng món/tất cả, sửa, xóa, thêm, ảnh bằng file hoặc link, cảnh báo món trùng Xóa/Giữ)
+Quản trị nhập và sửa được món
+2. Trang khách cốt lõi
+Trang chủ, Thực đơn (tìm kiếm, lọc), chi tiết món, giỏ hàng, thông tin tiệm, footer, cụm nút nổi
+Khách xem được thực đơn và thêm vào giỏ
+3. Đặt hàng
+Checkout (lấy tại tiệm và giao tận nơi), freeship bằng shipper của tiệm, thanh toán đủ 4 phương thức, cọc đơn đặt trước, xác nhận đơn, theo dõi đơn, quản lý đơn thời gian thực
+Nhận đơn thật
+4. Đặt bàn
+Form đặt bàn, quản lý đặt bàn thời gian thực, cấu hình sức chứa
+Nhận đặt bàn thật
+5. Nội dung
+Giới thiệu, Khuyến mãi & Tin tức, Gallery, Liên hệ, Đặt bánh trước (có cọc), Tuyển dụng (trang ứng tuyển và quản lý hồ sơ), đánh giá
+Website đầy đủ nội dung
+6. Hoàn thiện
+Mã giảm giá, SEO, tối ưu tốc độ, thông báo đẩy, nhật ký hoạt động
+Sẵn sàng ra mắt
+7. Kiểm thử và ra mắt
+Kiểm thử theo mục 14, nhập dữ liệu thật, đào tạo nhân viên, ra mắt
+Mở cửa website
+Nếu cần ra mắt sớm, có thể chốt phiên bản đầu gồm giai đoạn 1 đến 4 (thực đơn, đặt hàng, đặt bàn, quản trị) và để giai đoạn 5, 6 làm sau.
+14. Tiêu chí nghiệm thu và kiểm thử
+14.1. Trang khách
+[ ] Gõ tên món không dấu vẫn tìm ra đúng món.
+[ ] Lọc danh mục, nguồn, nhãn và “chỉ món còn hàng” cho kết quả đúng; kết hợp nhiều bộ lọc vẫn đúng.
+[ ] Thêm, tăng, giảm, xóa món trong giỏ; ghi chú từng món lưu đúng; tải lại trang giỏ vẫn còn.
+[ ] Món hết hàng không thêm được vào giỏ.
+[ ] Đặt hàng lấy tại tiệm: giờ nhận ngoài giờ mở cửa bị từ chối.
+[ ] Đặt hàng giao tận nơi: phí giao luôn bằng 0; ngoài khu vực phục vụ có thông báo; đơn dưới mức tối thiểu (nếu có) bị chặn.
+[ ] Mã giảm giá đúng, sai, hết hạn, hết lượt đều có phản hồi đúng.
+[ ] Đặt bàn: ngày quá khứ, giờ ngoài giờ mở cửa, quá sức chứa đều bị từ chối rõ ràng; đặt hợp lệ có mã xác nhận.
+[ ] Đơn và đặt bàn xuất hiện trong trang quản trị ngay lập tức.
+[ ] Cụm nút nổi (chỉ đường, gọi, Zalo, Messenger) mở đúng đích.
+[ ] Giao diện dùng tốt trên màn hình điện thoại nhỏ (320–390 px).
+14.2. Trang quản trị
+[ ] Chưa đăng nhập không vào được bất kỳ trang quản trị nào, kể cả gõ đường dẫn trực tiếp.
+[ ] Hết phiên (30 phút không thao tác) thì tự đăng xuất.
+[ ] Nhân viên không thấy hoặc không làm được các thao tác ngoài quyền.
+[ ] Ô “Chọn tất cả” chọn đủ các dòng đang hiển thị; bỏ chọn một dòng thì ô tổng chuyển trạng thái lưng chừng; thanh thao tác hàng loạt hiện đúng số lượng.
+[ ] Xóa một món và xóa hàng loạt đều có xác nhận; sau khi xóa, món biến mất khỏi website; đơn cũ vẫn giữ nguyên tên món.
+[ ] Sửa món (tên, giá, ảnh, mô tả, nhãn, hết hàng) hiện đúng trên website khách.
+[ ] Đơn mới và đặt bàn mới xuất hiện không cần tải lại, có âm báo và huy hiệu.
+[ ] Đổi trạng thái đơn và đặt bàn lưu lịch sử.
+14.3. Hiệu năng và bảo mật
+[ ] Trang chủ tải dưới 3 giây trên 4G.
+[ ] Không có khóa/mật khẩu nào xem được trong mã trang khách.
+[ ] Giá và tình trạng hàng được kiểm tra lại ở máy chủ khi đặt.
+[ ] Tải lên ảnh quá lớn hoặc sai định dạng bị từ chối.
+14.4. Chức năng bổ sung
+[ ] Giá hiển thị đúng định dạng USD (ví dụ $3.50) ở thực đơn, giỏ hàng, đơn và quản trị.
+[ ] Thanh toán bằng QR/ví hiển thị số VND quy đổi đúng tỷ giá đã nhập; đơn lưu tỷ giá tại thời điểm đặt.
+[ ] Đơn đặt trước yêu cầu cọc; chưa ghi nhận cọc thì không chuyển sang Đã xác nhận.
+[ ] Đăng nhập chỉ bằng Google; tài khoản Google đầu tiên đăng nhập thành Chủ tiệm; tài khoản thứ hai không có trong danh sách bị từ chối.
+[ ] Thêm email vào danh sách thì người đó đăng nhập được đúng vai trò; xóa email thì mất quyền ngay.
+[ ] Đổi logo bằng file và bằng link; logo cập nhật trên header, footer, favicon, phiếu in.
+[ ] Thêm món với ảnh file và ảnh link; link hỏng hoặc không phải ảnh bị từ chối kèm thông báo rõ.
+[ ] Thêm món trùng tên (kể cả không dấu hoặc khác hoa thường) hiện thông báo với nút Xóa và Giữ; Giữ thì lần sau không nhắc lại cặp đó.
+[ ] Nút “Kiểm tra món trùng” liệt kê đúng các nhóm trùng.
+[ ] Trang Tuyển dụng: nộp hồ sơ có và không có CV; CV sai định dạng hoặc quá 5 MB bị từ chối; hồ sơ hiện ngay trong quản trị kèm âm báo.
+[ ] Quản lý tin tuyển dụng: thêm, sửa, đóng/mở, xóa hàng loạt có xác nhận.
+[ ] Shipper chỉ thấy đơn được gán cho mình.
+15. Rủi ro và điểm cần lưu ý
+Rủi ro
+Cách giảm thiểu
+Quá nhiều món (63) làm thực đơn dài, khó chọn
+Danh mục gọn, bộ lọc Pháp/Anh, thanh tìm kiếm, mục “Hôm nay có gì” và Best-seller
+Bán món dễ hỏng khi giao xa
+Đánh dấu món “Tại tiệm”, giới hạn bán kính, đóng gói đúng cách
+Bánh hết trong ngày nhưng web vẫn hiện
+Công tắc “Hết hàng” nhanh trong quản trị; nhắc nhở cuối ngày
+Bỏ sót đơn khi chủ tiệm không mở trang quản trị
+Để sẵn một thiết bị mở trang quản trị trong giờ mở cửa và bật âm thanh; thêm thông báo đẩy/Zalo ở giai đoạn sau nếu cần
+Người khác đăng nhập Google trước chủ tiệm và chiếm quyền Chủ tiệm (lần đăng nhập đầu tiên = Chủ tiệm)
+Chủ tiệm đăng nhập ngay khi đưa web lên, trước khi công bố địa chỉ, hoặc cấu hình sẵn email Chủ tiệm; mọi quyền kiểm tra ở máy chủ
+Đơn giả, đơn rác
+Giới hạn tần suất, xác minh SĐT với đơn giá trị lớn, ưu tiên xác nhận qua điện thoại
+Ảnh nặng làm web chậm
+Nén WebP, nhiều kích cỡ, lazy-load
+Sai thông tin dị ứng
+Chủ tiệm chịu trách nhiệm nhập; bắt buộc điền trước khi bật hiển thị món
+Thay đổi giá làm sai đơn cũ
+Lưu đơn giá tại thời điểm đặt
+Giá USD nhưng thu tiền VND (ví, QR, ngân hàng Việt Nam)
+Cài đặt tỷ giá và hiển thị quy đổi VND; hỏi kế toán hoặc luật sư về quy định niêm yết và thanh toán ngoại tệ trước khi ra mắt
+Link ảnh dán từ web khác bị xóa hoặc vi phạm bản quyền
+Tải ảnh về lưu trong hệ thống; chỉ dùng ảnh tiệm có quyền sử dụng
+Hồ sơ ứng viên chứa dữ liệu cá nhân
+Chỉ Chủ tiệm và Quản lý xem được; CV không công khai; xóa theo thời hạn lưu
+Freeship làm tăng chi phí khi giao xa
+Giới hạn bán kính phục vụ; đơn tối thiểu nếu muốn; theo dõi số đơn mỗi khung giờ theo số shipper
+16. Quyết định đã chốt và điểm còn mở
+Đã chốt (theo trả lời của chủ tiệm):
+#
+Nội dung
+Quyết định
+1
+Giao hàng
+Bằng shipper của tiệm, miễn phí giao hàng
+2
+Thanh toán
+Mọi phương thức (tiền mặt, QR, ví điện tử, thẻ), trừ ghi nợ/trả sau
+3
+Số cửa hàng
+Một cửa hàng
+4
+Món trùng
+Gộp: Café glacé = Iced Coffee, Chocolat chaud = Hot Chocolate (còn 63 món)
+5
+Ngôn ngữ
+Tiếng Việt; tên món giữ tiếng Anh/Pháp
+6
+Đặt cọc đơn đặt trước
+Có, bắt buộc
+7
+Tài khoản khách
+Không cần; khách đặt không đăng ký
+8
+Nhận thông báo đơn và đặt bàn
+Qua trang quản trị
+9
+Đăng nhập quản trị
+Bằng tài khoản Google; lần đầu = Chủ tiệm
+10
+Tiền tệ
+USD
+Còn mở, cần chủ tiệm chốt:
+1.  Tỷ lệ đặt cọc (gợi ý khoảng 30–50% với bánh đặt trước) và chính sách hoàn hoặc mất cọc.
+2.  Bán kính khu vực phục vụ của shipper; có đơn tối thiểu để giao không.
+3.  Thu tiền VND (ví, QR, ngân hàng) từ giá USD: dùng tỷ giá nào, và có hiển thị song song VND không (xem mục 6).
+4.  Các vị trí tuyển dụng ban đầu và thông tin từng vị trí.
+5.  Bảng màu cuối cùng cho bên thiết kế (ba mẫu mới dùng tông hồng/đào, khác bảng Kem – Nâu Espresso – Xanh Ô liu).
+6.  Email Google của Chủ tiệm, nhân viên và shipper.
+Hết tài liệu. Khi có giá, ảnh và thông tin ở mục 12, các bảng ở mục 8 sẽ được điền hoàn chỉnh.

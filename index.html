@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFDF9" />
+  <meta name="description" content="Bánh thủ công kiểu Pháp, pâtisserie và cà phê tại paris-cafe. Xem thực đơn, đặt món và đặt bàn trực tuyến." />
+  <title>paris-cafe — Boulangerie, Pâtisserie & Coffee House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/storefront/image-fallbacks.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="storefront-page">
+  <header class="site-header">
+    <div class="store-container flex flex-wrap items-center justify-between gap-3 py-3">
+      <a href="#home" class="store-brand font-editorial text-3xl font-bold tracking-tight text-[#2C1E16]" aria-label="paris-cafe, về đầu trang">
+        <img data-store-logo class="store-brand-logo hidden" alt="" />
+        <span data-store-name>paris-cafe</span>
+      </a>
+      <nav class="hidden items-center gap-5 md:flex" aria-label="Điều hướng chính">
+        <a href="#menu" class="nav-link">Thực đơn</a>
+        <a href="#story" class="nav-link">Câu chuyện</a>
+        <a href="#booking" class="nav-link">Đặt bàn</a>
+        <a href="#careers" class="nav-link">Tuyển dụng</a>
+        <a href="#contact" class="nav-link">Liên hệ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span id="syncStatus" class="sync-status" role="status" aria-live="polite">Đang kết nối thực đơn…</span>
+        <a href="admin.html" class="btn-outline px-3 py-2 text-sm font-medium">Quản trị</a>
+        <button id="openCartBtn" type="button" class="btn-primary cart-header-button px-4 py-2 text-sm font-semibold" aria-haspopup="dialog">
+          Giỏ hàng <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="store-container py-6 sm:py-9">
+      <div class="hero-card storefront-hero">
+        <div class="hero-copy">
+          <span class="hero-tag">Boulangerie • Pâtisserie • Coffee</span>
+          <h1 class="font-editorial">Một góc Paris, nướng mới mỗi ngày.</h1>
+          <p>Những lớp bột cán bơ, bánh ngọt thủ công và tách cà phê được làm với sự chăm chút — mời bạn ghé tiệm hoặc khám phá thực đơn.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#menu" class="btn-primary px-6 py-3 font-semibold">Khám phá thực đơn</a>
+            <a href="#booking" class="btn-outline px-5 py-3 font-semibold">Đặt bàn</a>
+          </div>
+          <div class="hero-facts">
+            <div><span id="openStatus" class="fact-value">Giờ mở cửa đang cập nhật</span><span class="fact-label">Trạng thái hôm nay</span></div>
+            <div><span class="fact-value">Nướng thủ công</span><span class="fact-label">Bánh & viennoiseries</span></div>
+            <div><span class="fact-value">Giao hàng $0</span><span class="fact-label">Shipper của tiệm · trong khu vực</span></div>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="./sample/food-image/pink-strawberry-cake.2.png" data-fallback-src="./sample/food-image/pink-strawberry-cake..png" alt="Bánh kem dâu tây phủ kem tươi" fetchpriority="high" />
+          <img class="hero-accent-food" src="./sample/food-image/pastel-macarons.png" alt="" aria-hidden="true" />
+          <figcaption>Bánh ngọt thủ công · nướng mới mỗi ngày</figcaption>
+        </figure>
+      </div>
+      <div class="quick-info-strip">
+        <span id="todayHours">Giờ hôm nay: đang cập nhật</span>
+        <a data-contact="phone" class="quick-contact" href="#" aria-disabled="true">Gọi tiệm</a>
+        <a data-contact="directions" class="quick-contact" href="#" aria-disabled="true">Chỉ đường</a>
+        <a href="#menu" class="quick-contact">Đặt món</a>
+      </div>
+    </section>
+
+    <section id="featuredCategories" class="store-container category-showcase" aria-label="Khám phá danh mục">
+      <div class="category-showcase-heading">
+        <p class="editorial-kicker">Tout juste sorti du four</p>
+        <h2 class="font-editorial">Khám phá những điều bạn yêu thích</h2>
+      </div>
+      <div class="category-tiles">
+        <button type="button" class="category-tile" data-category-jump="pains">
+          <img src="./sample/food-image/savory-pastry.png" data-fallback-src="./sample/food-image/egg-tart.png" alt="" loading="lazy" />
+          <span>Pains</span><small>Bánh mì & men tự nhiên</small>
+        </button>
+        <button type="button" class="category-tile" data-category-jump="viennoiserie">
+          <img src="./sample/food-image/fruit-croissant.png" data-fallback-src="./sample/food-image/savory-pastry.png" alt="" loading="lazy" />
+          <span>Viennoiseries</span><small>Lớp bột cán bơ</small>
+        </button>
+        <button type="button" class="category-tile" data-category-jump="patisserie">
+          <img src="./sample/food-image/pink-strawberry-cake..png" data-fallback-src="./sample/food-image/berry-tart.png" alt="" loading="lazy" />
+          <span>Pâtisseries</span><small>Bánh ngọt thủ công</small>
+        </button>
+        <button type="button" class="category-tile" data-category-jump="boissons">
+          <img src="./sample/drink-images/bel-drink.png" data-fallback-src="./sample/drink-images/bel-drink.png" alt="" loading="lazy" />
+          <span>Boissons</span><small>Cà phê, trà & thức uống</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="menu" class="store-container section-space">
+      <nav class="menu-category-nav" aria-label="Danh mục thực đơn">
+        <div id="categoryFilters" class="filter-pills" role="group" aria-label="Lọc theo danh mục"></div>
+      </nav>
+      <div class="section-heading">
+        <div>
+          <p class="editorial-kicker">La carte</p>
+          <h2 class="font-editorial">Thực đơn hôm nay</h2>
+          <p class="section-subtitle">Tìm kiếm theo tên, nguyên liệu hoặc hương vị. Chọn nhiều bộ lọc cùng lúc.</p>
+        </div>
+        <div class="menu-search-wrap">
+          <label for="searchInput">Tìm món</label>
+          <input id="searchInput" type="search" placeholder="Thử “eclair”, “bơ”, “tea”…" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="menu-controls">
+        <div class="filter-selects">
+          <label>Nguồn gốc
+            <select id="sourceFilter">
+              <option value="">Pháp & Anh</option><option value="Pháp">Pháp</option><option value="Anh">Anh</option>
+            </select>
+          </label>
+          <label>Nhãn
+            <select id="labelFilter">
+              <option value="">Tất cả nhãn</option><option value="Mới">Mới</option>
+              <option value="Best-seller">Best-seller</option><option value="Theo mùa">Theo mùa</option><option value="Set">Set</option>
+            </select>
+          </label>
+          <label>Sắp xếp
+            <select id="sortFilter">
+              <option value="default">Mặc định</option><option value="price-asc">Giá tăng dần</option>
+              <option value="price-desc">Giá giảm dần</option><option value="name">Tên A–Z</option>
+            </select>
+          </label>
+          <label class="stock-filter"><input id="stockOnlyFilter" type="checkbox" checked /> Chỉ món còn hàng</label>
+        </div>
+        <fieldset class="allergen-filters">
+          <legend class="filter-label">Ẩn món có chứa dị ứng</legend>
+          <div id="allergenFilters" class="filter-checks"></div>
+        </fieldset>
+      </div>
+
+      <div class="menu-results-bar">
+        <p id="menuResultCount" role="status" aria-live="polite"></p>
+        <p>Bánh được nướng mỗi ngày, số lượng có hạn.</p>
+      </div>
+      <div id="menuGrid" class="menu-list menu-grid-layout" aria-live="polite"></div>
+    </section>
+
+    <section id="story" class="store-container section-space">
+      <div class="story-panel">
+        <div class="story-images">
+          <img src="./sample/food-image/berry-tart.png" data-fallback-src="./sample/food-image/chocolate-cake-slice.png" alt="Bánh tart trái cây tươi" loading="lazy" />
+          <img src="./sample/food-image/egg-tart.png" data-fallback-src="./sample/food-image/burnt-cheesecake.png" alt="Bánh tart trứng nướng" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <p class="editorial-kicker">Notre savoir-faire</p>
+          <h2 class="font-editorial">Chậm rãi từ men tự nhiên đến từng lớp bột.</h2>
+          <p><span data-store-name>paris-cafe</span> lấy cảm hứng từ boulangerie và pâtisserie Pháp, đồng thời dành chỗ cho những món bánh và thức uống Anh được yêu thích. Chúng tôi trân trọng nguyên liệu, thời gian ủ và niềm vui sẻ chia quanh một chiếc bàn.</p>
+          <a href="#location" class="text-link">Ghé thăm cửa hàng <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="careers" class="store-container section-space career-section">
+      <div class="career-hero">
+        <div class="career-hero-copy">
+          <p class="editorial-kicker">Rejoignez notre équipe</p>
+          <h2 class="font-editorial">Cùng tạo nên những ngày thật ngon.</h2>
+          <p>Chúng tôi yêu sự tỉ mỉ, lòng hiếu khách và niềm vui làm ra những điều tử tế. Khám phá cơ hội đang được tuyển tại <span data-store-name>paris-cafe</span>.</p>
+        </div>
+        <form id="careerSearchForm" class="career-search">
+          <label>Từ khóa
+            <input id="careerKeyword" type="search" placeholder="Ví dụ: barista, pastry…" />
+          </label>
+          <label>Địa điểm
+            <select id="careerLocation"><option value="">Tất cả địa điểm</option></select>
+          </label>
+          <button type="submit" class="btn-primary">Tìm cơ hội</button>
+        </form>
+        <p id="careerKeywords" class="career-keywords"></p>
+      </div>
+      <div class="career-section-heading">
+        <p class="editorial-kicker">Les opportunités</p>
+        <h2 class="font-editorial">Cơ hội nghề nghiệp</h2>
+        <p>Danh sách được cập nhật theo nhu cầu tuyển dụng thực tế của tiệm.</p>
+      </div>
+      <div id="careerCategories" class="career-categories"></div>
+      <div id="careerResults" class="career-list" aria-live="polite"></div>
+    </section>
+
+    <section id="booking" class="store-container section-space">
+      <div class="booking-layout">
+        <div class="editorial-panel booking-panel">
+          <p class="editorial-kicker">À bientôt</p>
+          <h2 class="font-editorial">Đặt bàn tại tiệm</h2>
+          <p class="section-subtitle">Gửi yêu cầu giữ bàn. Không cần chọn khu vực ngồi và không cần tạo tài khoản.</p>
+          <div id="bookingMessage" class="form-message hidden" role="status" aria-live="polite"></div>
+          <form id="reservationForm" class="store-form">
+            <div class="form-grid">
+              <label>Họ và tên *
+                <input id="resName" name="name" autocomplete="name" required maxlength="100" />
+              </label>
+              <label>Số điện thoại *
+                <input id="resPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+33 6 12 34 56 78" />
+              </label>
+              <label>Email <span>(không bắt buộc)</span>
+                <input id="resEmail" name="email" type="email" autocomplete="email" />
+              </label>
+              <label>Ngày và giờ *
+                <input id="resTime" name="time" type="datetime-local" required />
+              </label>
+              <label>Số người *
+                <input id="resGuests" name="guests" type="number" min="1" max="20" value="2" required />
+              </label>
+              <label class="form-wide">Ghi chú
+                <input id="resNote" name="note" maxlength="300" placeholder="Sinh nhật, ghế em bé, dị ứng…" />
+              </label>
+            </div>
+            <p id="bookingConfigNotice" class="config-notice hidden"></p>
+            <button type="submit" class="btn-primary px-6 py-3 font-semibold">Gửi yêu cầu đặt bàn</button>
+          </form>
+        </div>
+        <aside class="editorial-panel booking-note-card">
+          <img src="./sample/food-image/burnt-cheesecake.png" data-fallback-src="./sample/food-image/cookie-bag.png" alt="" loading="lazy" />
+          <p class="editorial-kicker">Un moment gourmand</p>
+          <h3 class="font-editorial">Một khoảng dừng thật dễ chịu.</h3>
+          <p>Hẹn gặp bạn bên tách cà phê và những chiếc bánh mới ra lò. Yêu cầu đặt bàn sẽ được tiệm xác nhận trực tiếp.</p>
+          <a href="#menu" class="text-link">Xem thực đơn <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="store-container section-space contact-section">
+      <div class="contact-banner">
+        <p class="editorial-kicker">Nous trouver</p>
+        <h2 class="font-editorial">Ghé tiệm, gọi cho chúng tôi.</h2>
+        <p>Chúng tôi luôn sẵn lòng giúp bạn chọn bánh, đặt bàn hay tìm đường đến <span data-store-name>paris-cafe</span>.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-details">
+          <div class="contact-cards">
+            <a data-contact="phone" class="contact-card" href="#" aria-disabled="true">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.2 18.8a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8 9.75a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92Z" /></svg></span><strong>Điện thoại</strong><span id="contactPhoneValue">Đang cập nhật</span>
+            </a>
+            <a data-contact="zalo" class="contact-card" href="#zalo-qr" aria-haspopup="dialog">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 20l1.2-4.2A7.5 7.5 0 1 1 20 11.5Z" /><path d="M9 9h6l-5 5h5" /></svg></span><strong>Zalo</strong><span>Nhắn tin cho tiệm</span>
+            </a>
+            <a data-contact="email" id="contactEmailLink" class="contact-card" href="#" aria-disabled="true">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg></span><strong>Email</strong><span id="contactEmailValue">Đang cập nhật</span>
+            </a>
+            <div class="contact-card contact-address-card">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg></span><strong>Cửa hàng</strong><address id="storeAddress">Địa chỉ đang cập nhật.</address>
+            </div>
+          </div>
+          <div class="editorial-panel store-map-card" id="location">
+            <div class="map-card-heading">
+              <div><p class="editorial-kicker">À bientôt</p><h3 class="font-editorial">Tìm đường đến tiệm</h3></div>
+              <a id="directionsLink" data-contact="directions" class="btn-outline px-4 py-2" href="#" aria-disabled="true">Chỉ đường</a>
+            </div>
+            <div id="storeHours" class="store-hours"></div>
+            <div class="map-frame">
+              <p id="mapPlaceholder" class="map-placeholder">Bản đồ sẽ hiển thị sau khi tiệm cấu hình địa chỉ hoặc tọa độ.</p>
+              <iframe id="storeMapFrame" class="hidden" title="Bản đồ vị trí paris-cafe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <p class="map-config-hint">Địa chỉ và tọa độ được quản lý trong cấu hình cửa hàng.</p>
+          </div>
+        </div>
+        <div class="editorial-panel contact-form-card">
+          <p class="editorial-kicker">Get in touch</p>
+          <h3 class="font-editorial">Gửi lời nhắn</h3>
+          <p class="section-subtitle">Biểu mẫu sẽ mở ứng dụng email của bạn để gửi trực tiếp đến tiệm.</p>
+          <form id="contactForm" class="store-form">
+            <label>Họ và tên *
+              <input id="contactName" autocomplete="name" required maxlength="100" />
+            </label>
+            <label>Email của bạn *
+              <input id="contactSenderEmail" type="email" autocomplete="email" required maxlength="160" />
+            </label>
+            <label>Chủ đề *
+              <input id="contactSubject" required maxlength="120" />
+            </label>
+            <label>Tin nhắn *
+              <textarea id="contactMessage" rows="5" required maxlength="1500"></textarea>
+            </label>
+            <p id="contactFormNotice" class="form-message hidden" role="status" aria-live="polite"></p>
+            <button id="contactSubmitBtn" type="submit" class="btn-primary px-6 py-3 font-semibold" disabled>Email đang cập nhật</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer store-footer">
+    <div class="store-container footer-grid">
+      <div>
+        <a href="#home" class="store-brand font-editorial text-3xl font-bold text-[#FAF7F2]">
+          <img data-store-logo class="store-brand-logo hidden" alt="" />
+          <span data-store-name>paris-cafe</span>
+        </a>
+        <p class="footer-description">Boulangerie, pâtisserie & coffee house — bánh thủ công, cà phê và những cuộc gặp gỡ ấm áp.</p>
+      </div>
+      <div><h2>Khám phá</h2><a href="#menu">Thực đơn</a><a href="#booking">Đặt bàn</a><a href="#story">Câu chuyện</a><a href="#careers">Tuyển dụng</a></div>
+      <div><h2>Liên hệ</h2><span id="footerAddress">Địa chỉ đang cập nhật</span><span id="footerHours">Giờ hoạt động đang cập nhật</span><span id="footerPhone">Hotline đang cập nhật</span><a href="#contact">Bản đồ & liên hệ</a></div>
+      <div><h2>Theo dõi</h2><a data-social="facebook" href="#" aria-disabled="true">Facebook</a><a data-social="instagram" href="#" aria-disabled="true">Instagram</a><a href="mailto:" id="footerEmail" aria-disabled="true">Email</a></div>
+    </div>
+    <div class="store-container footer-bottom"><span>© <span id="footerYear"></span> <span data-store-name>paris-cafe</span></span><span>Made with care, served warm.</span></div>
+  </footer>
+
+  <aside id="contactDock" class="contact-dock" aria-label="Liên hệ nhanh">
+    <button id="contactToggle" class="contact-toggle" type="button" aria-expanded="false" aria-controls="contactLinks">Liên hệ</button>
+    <div id="contactLinks" class="contact-links">
+      <a data-contact="directions" href="#" aria-disabled="true"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg></span>Chỉ đường</a>
+      <a data-contact="phone" href="#" aria-disabled="true"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.2 18.8a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8 9.75a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92Z" /></svg></span>Gọi</a>
+      <a data-contact="zalo" href="#zalo-qr" aria-haspopup="dialog"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 20l1.2-4.2A7.5 7.5 0 1 1 20 11.5Z" /><path d="M9 9h6l-5 5h5" /></svg></span>Zalo</a>
+      <a data-contact="messenger" href="#" aria-disabled="true"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20l.9-4.3A8.5 8.5 0 1 1 21 11.5Z" /><path d="m8 14 3-4 2 2 3-2-3 4-2-2-3 2Z" /></svg></span>Messenger</a>
+    </div>
+  </aside>
+
+  <nav class="mobile-action-bar" aria-label="Thao tác nhanh">
+    <a href="#booking">Đặt bàn</a>
+    <button id="mobileCartBtn" type="button">Giỏ hàng <span id="mobileCartCount">0</span></button>
+    <a id="mobileCallBtn" href="#" aria-disabled="true">Gọi</a>
+    <button id="mobileContactToggle" type="button" aria-expanded="false" aria-controls="contactLinks">Liên hệ</button>
+  </nav>
+
+  <dialog id="itemDialog" class="store-dialog item-dialog">
+    <button id="closeItemDialog" type="button" class="dialog-close" aria-label="Đóng chi tiết món">×</button>
+    <div id="itemDialogContent"></div>
+  </dialog>
+
+  <dialog id="cartDialog" class="store-dialog cart-dialog">
+    <div class="cart-dialog-head">
+      <div><p class="editorial-kicker">Votre commande</p><h2 class="font-editorial">Giỏ hàng</h2></div>
+      <button id="closeCartBtn" type="button" class="dialog-close" aria-label="Đóng giỏ hàng">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <form id="checkoutForm" class="checkout-form">
+      <div class="order-summary">
+        <div><span>Tạm tính</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div><span>Giao hàng bằng shipper của tiệm</span><strong id="deliveryFee">$0.00</strong></div>
+        <div class="order-total"><span>Tổng cộng</span><strong id="cartTotal">$0.00</strong></div>
+      </div>
+      <fieldset class="fulfillment-options">
+        <legend>Hình thức nhận hàng *</legend>
+        <label><input type="radio" name="fulfillment" value="pickup" checked /> Lấy tại tiệm</label>
+        <label><input type="radio" name="fulfillment" value="delivery" /> Giao tận nơi · freeship</label>
+      </fieldset>
+      <div class="form-grid">
+        <label>Họ và tên *
+          <input id="customerName" name="customerName" autocomplete="name" required maxlength="100" />
+        </label>
+        <label>Số điện thoại *
+          <input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required placeholder="+33 6 12 34 56 78" />
+        </label>
+        <label class="form-wide">Email <span>(không bắt buộc)</span>
+          <input id="customerEmail" name="customerEmail" type="email" autocomplete="email" />
+        </label>
+        <label id="pickupTimeWrap" class="form-wide">Thời gian nhận hàng *
+          <input id="pickupTime" name="pickupTime" type="datetime-local" />
+        </label>
+        <div id="deliveryAddressFields" class="form-wide hidden">
+          <div class="form-grid">
+            <label class="form-wide">Số nhà, đường *
+              <input id="deliveryStreet" autocomplete="street-address" />
+            </label>
+            <label>Phường / xã *
+              <input id="deliveryWard" />
+            </label>
+            <label>Quận / huyện *
+              <input id="deliveryDistrict" />
+            </label>
+            <label class="form-wide">Thành phố *
+              <input id="deliveryCity" />
+            </label>
+            <label class="form-wide">Ghi chú cho shipper
+              <input id="deliveryNote" maxlength="200" />
+            </label>
+          </div>
+        </div>
+        <label class="form-wide">Ghi chú chung cho đơn
+          <textarea id="orderNote" rows="2" maxlength="500"></textarea>
+        </label>
+      </div>
+      <p class="free-delivery-note">Giao tận nơi do shipper của <span data-store-name>paris-cafe</span> thực hiện. Phí giao hàng trong khu vực phục vụ: <strong>$0.00</strong>.</p>
+      <p id="checkoutConfigNotice" class="config-notice hidden"></p>
+      <p id="checkoutMessage" class="form-message hidden" role="alert" aria-live="assertive"></p>
+      <button id="placeOrderBtn" type="submit" class="btn-primary w-full px-5 py-3 font-semibold">Gửi đơn hàng</button>
+      <p class="guest-checkout-note">Đặt hàng nhanh, không cần tạo tài khoản.</p>
+    </form>
+  </dialog>
+
+  <dialog id="zaloQrDialog" class="store-dialog zalo-qr-dialog" aria-labelledby="zaloQrTitle">
+    <div class="zalo-qr-heading">
+      <div><p class="editorial-kicker">Liên hệ với <span data-store-name>paris-cafe</span></p><h2 id="zaloQrTitle" class="font-editorial">Quét mã Zalo</h2></div>
+      <button id="closeZaloQrBtn" type="button" class="dialog-close" aria-label="Đóng mã QR Zalo">×</button>
+    </div>
+    <img id="zaloQrImage" class="zalo-qr-image" alt="Mã QR Zalo của paris-cafe" />
+    <a id="zaloQrDownload" class="btn-primary zalo-qr-download" download="paris-cafe-zalo-qr.jpg">Tải ảnh mã QR</a>
+  </dialog>
+
+  <div id="storeToast" class="store-toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/shop.js"></script>
+</body>
+</html>

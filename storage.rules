@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function canManageMenu() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && firestore.get(/databases/(default)/documents/staff/$(request.auth.token.email.lower())).data.active == true
+        && firestore.get(/databases/(default)/documents/staff/$(request.auth.token.email.lower())).data.role in ['owner', 'manager'];
+    }
+
+    match /menu/{itemId}/{fileName} {
+      allow read: if true;
+      allow create, update: if canManageMenu()
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if canManageMenu();
+    }
+
+  }
+}

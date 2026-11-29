@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function emailKey() {
+      return request.auth.token.email.lower();
+    }
+
+    function ownerPath() {
+      return /databases/$(database)/documents/system/owner;
+    }
+
+    function configuredOwnerEmail() {
+      return get(/databases/$(database)/documents/config/security).data.ownerEmail.lower();
+    }
+
+    function isOwner() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/staff/$(emailKey()))
+        && get(/databases/$(database)/documents/staff/$(emailKey())).data.active == true
+        && get(/databases/$(database)/documents/staff/$(emailKey())).data.role == 'owner';
+    }
+
+    function canManageMenu() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/staff/$(emailKey()))
+        && get(/databases/$(database)/documents/staff/$(emailKey())).data.active == true
+        && get(/databases/$(database)/documents/staff/$(emailKey())).data.role in ['owner', 'manager'];
+    }
+
+    function validStaffRecord(data, email) {
+      return data.email == email
+        && data.active is bool
+        && data.role in ['manager', 'staff', 'shipper'];
+    }
+
+    function validMenuItem(data, itemId) {
+      return data.keys().hasAll([
+          'id', 'ten', 'ten_phu', 'nguon', 'danh_muc', 'mo_ta', 'mo_ta_chi_tiet',
+          'nguyen_lieu', 'gia', 'gia_khuyen_mai', 'anh', 'anh_phu', 'nhan',
+          'con_hang', 'hien_thi', 'giao_duoc', 'di_ung', 'di_ung_da_xac_nhan',
+          'tuy_chon', 'bao_quan', 'thu_tu', 'mon_goi_y', 'ngay_tao', 'ngay_sua',
+          'anh_nguon', 'trung_lap_bo_qua', 'da_xoa', 'ngay_xoa'
+        ])
+        && data.id == itemId
+        && data.ten is string
+        && data.ten.size() > 0
+        && data.mo_ta is string
+        && data.mo_ta.size() > 0
+        && data.danh_muc in ['pains', 'viennoiserie', 'patisserie', 'sale', 'boissons']
+        && data.nguon in ['Pháp', 'Anh']
+        && (data.gia == null || (data.gia is number && data.gia >= 0))
+        && (data.gia_khuyen_mai == null ||
+          (data.gia_khuyen_mai is number && data.gia_khuyen_mai >= 0))
+        && (data.gia_khuyen_mai == null ||
+          (data.gia is number && data.gia_khuyen_mai <= data.gia))
+        && data.anh is string
+        && data.anh.size() <= 620000
+        && (data.anh == '' ||
+          data.anh.matches('^https://.*$') ||
+          data.anh.matches('^(\\.\\.?/)?assets/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$') ||
+          data.anh.matches('^data:image/(png|webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$'))
+        && data.anh_phu is list
+        && data.anh_phu.size() <= 3
+        && data.nhan is list
+        && data.nhan.hasOnly(['Mới', 'Best-seller', 'Theo mùa', 'Set'])
+        && data.con_hang is bool
+        && data.hien_thi is bool
+        && data.giao_duoc is bool
+        && data.di_ung is list
+        && data.di_ung.hasOnly(['gluten', 'sữa', 'trứng', 'hạt', 'rượu'])
+        && data.di_ung_da_xac_nhan is bool
+        && (!data.hien_thi ||
+          (!data.da_xoa && data.gia is number && data.di_ung_da_xac_nhan))
+        && data.nguyen_lieu is list
+        && data.tuy_chon is list
+        && data.thu_tu is number
+        && data.mon_goi_y is list
+        && data.anh_nguon in ['', 'file', 'link']
+        && data.trung_lap_bo_qua is list
+        && data.da_xoa is bool;
+    }
+
+    match /config/security {
+      allow get: if signedIn() && resource.data.ownerEmail.lower() == emailKey();
+      allow list, create, update, delete: if false;
+    }
+
+    match /config/storefront {
+      function validStorefrontSettings(data) {
+        return data.keys().hasAll(['name', 'logoUrl', 'updatedAt'])
+          && data.keys().hasOnly(['name', 'logoUrl', 'updatedAt'])
+          && data.name is string
+          && data.name.size() > 0
+          && data.name.size() <= 80
+          && data.logoUrl is string
+          && data.logoUrl.size() <= 620000
+          && (data.logoUrl == '' ||
+            data.logoUrl.matches('^https://.*$') ||
+            data.logoUrl.matches('^(\\.\\.?/)?assets/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$') ||
+            data.logoUrl.matches('^data:image/(png|webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$'))
+          && data.updatedAt is timestamp;
+      }
+
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if canManageMenu() && validStorefrontSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /system/owner {
+      allow get: if signedIn()
+        && (isOwner() || request.auth.token.email.lower() == configuredOwnerEmail());
+      allow create: if signedIn()
+        && !exists(ownerPath())
+        && configuredOwnerEmail() == emailKey()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == emailKey()
+        && getAfter(/databases/$(database)/documents/staff/$(emailKey())).data.role == 'owner'
+        && getAfter(/databases/$(database)/documents/staff/$(emailKey())).data.active == true;
+      allow update, delete: if false;
+    }
+
+    match /staff/{email} {
+      allow get: if isOwner() || (signedIn() && email == emailKey());
+      allow list: if isOwner();
+      allow create: if (isOwner() && email != configuredOwnerEmail() && validStaffRecord(request.resource.data, email))
+        || (signedIn()
+          && !exists(ownerPath())
+          && email == emailKey()
+          && configuredOwnerEmail() == emailKey()
+          && request.resource.data.email == emailKey()
+          && request.resource.data.role == 'owner'
+          && request.resource.data.active == true
+          && getAfter(ownerPath()).data.uid == request.auth.uid);
+      allow update: if isOwner()
+        && email != configuredOwnerEmail()
+        && validStaffRecord(request.resource.data, email);
+      allow delete: if isOwner() && email != configuredOwnerEmail();
+    }
+
+    match /menu_items/{itemId} {
+      allow get, list: if canManageMenu() || resource.data.hien_thi == true;
+      allow create: if canManageMenu() && validMenuItem(request.resource.data, itemId);
+      allow update: if canManageMenu()
+        && request.resource.data.id == resource.data.id
+        && validMenuItem(request.resource.data, itemId);
+      allow delete: if false;
+    }
+  }
+}

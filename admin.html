@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Quản trị — paris-cafe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/storefront/image-fallbacks.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <section id="authPanel" class="editorial-panel admin-auth-panel">
+      <div class="admin-auth-visual">
+        <a href="index.html" class="store-brand font-editorial text-2xl font-bold text-[#2C1E16]">
+          <img data-store-logo class="store-brand-logo hidden" alt="" />
+          <span data-store-name>paris-cafe</span>
+        </a>
+        <p class="admin-auth-overline">La maison <span data-store-name>paris-cafe</span></p>
+        <h2 class="font-editorial">Crafted with care.<br />Served with warmth.</h2>
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" data-fallback-src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="" />
+        <span>Quản lý nội bộ · dành riêng cho đội ngũ được cấp quyền</span>
+      </div>
+      <div class="admin-auth-content">
+        <p class="admin-auth-step">Khu vực quản trị</p>
+        <h1 class="font-editorial">Chào mừng trở lại</h1>
+        <p>Đăng nhập bằng tài khoản Google đã được Chủ tiệm cấp quyền.</p>
+        <button id="googleSignInBtn" type="button" class="btn-primary admin-google-button">
+          <span class="google-mark" aria-hidden="true">G</span> Tiếp tục với Google
+        </button>
+        <p id="authMessage" class="admin-auth-message" role="status" aria-live="polite"></p>
+        <p id="ownerSetupHint" class="hidden admin-auth-hint" role="status"></p>
+        <p class="admin-auth-footnote">Quyền truy cập được kiểm tra theo vai trò. Không có đăng ký khách hàng tại đây.</p>
+      </div>
+    </section>
+
+    <section id="deniedPanel" class="editorial-panel admin-auth-panel hidden p-6 sm:p-10" aria-live="polite">
+      <p class="text-xs font-semibold uppercase tracking-wider text-rose-700">Không có quyền truy cập</p>
+      <h1 class="font-editorial text-4xl font-bold text-[#2C1E16]">Tài khoản chưa được cấp quyền</h1>
+      <p id="deniedMessage" class="mt-2 text-sm text-[#2C1E16]/70">Hãy liên hệ Chủ tiệm để được thêm vào danh sách nhân viên.</p>
+      <button id="deniedSignOutBtn" type="button" class="btn-outline mt-6 px-5 py-2.5 text-sm font-semibold">Về trang đăng nhập</button>
+    </section>
+
+    <div id="adminApp" class="admin-app-layout hidden">
+      <aside class="admin-sidebar">
+        <a href="index.html" class="admin-sidebar-brand">
+          <img data-store-logo class="store-brand-logo hidden" alt="" />
+          <span class="font-editorial" data-store-name>paris-cafe</span><small>ADMIN STUDIO</small>
+        </a>
+        <p class="admin-sidebar-label">Workspace</p>
+        <nav class="admin-sidebar-nav" aria-label="Điều hướng quản trị">
+          <a href="#adminOverview" class="is-active"><span aria-hidden="true">⌂</span>Tổng quan</a>
+          <a id="adminMenuNav" href="#menuSection"><span aria-hidden="true">▦</span>Thực đơn</a>
+          <a id="adminStaffNav" href="#staffSection"><span aria-hidden="true">♙</span>Nhân viên</a>
+        </nav>
+        <div class="admin-sidebar-bottom">
+          <span class="admin-sidebar-dot"></span>
+          <span>Workspace bảo mật<br /><small>Quyền theo vai trò</small></span>
+        </div>
+      </aside>
+      <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <span class="admin-auth-step">Menu management</span>
+          <h1 class="font-editorial">Bonjour, <span data-store-name>paris-cafe</span></h1>
+          <p>Trung tâm quản lý thực đơn và quyền truy cập.</p>
+        </div>
+        <div class="admin-topbar-actions">
+          <span id="currentUserBadge" class="admin-user-badge"></span>
+          <a href="index.html" class="btn-outline px-4 py-2 text-sm font-semibold">Xem cửa hàng</a>
+          <button id="signOutBtn" type="button" class="btn-outline px-4 py-2 text-sm font-semibold">Đăng xuất</button>
+        </div>
+      </header>
+
+      <section id="adminOverview" class="admin-overview">
+        <div class="admin-overview-heading">
+          <div><p class="admin-auth-step">Store overview</p><h2 class="font-editorial">Tổng quan</h2></div>
+          <span class="admin-overview-date">Dữ liệu thực từ danh mục đang quản lý</span>
+        </div>
+        <div id="adminMenuStats" class="admin-stat-grid">
+          <article class="admin-stat-card"><span>Tổng món</span><strong id="adminMenuStat">0</strong><small>Trong danh mục</small></article>
+          <article class="admin-stat-card"><span>Đang hiển thị</span><strong id="adminPublishedStat">0</strong><small>Đã xuất bản trên storefront</small></article>
+          <article class="admin-stat-card"><span>Còn hàng</span><strong id="adminStockStat">0</strong><small>Sẵn sàng phục vụ</small></article>
+        </div>
+        <div class="admin-quick-links">
+          <a id="adminMenuQuickLink" href="#menuSection"><span class="admin-quick-icon">▦</span><span><strong>Quản lý thực đơn</strong><small>Chỉnh sửa món, giá, ảnh và dị ứng</small></span><b>→</b></a>
+          <a id="adminStaffQuickLink" href="#staffSection"><span class="admin-quick-icon">♙</span><span><strong>Quyền nhân viên</strong><small>Quản lý vai trò Google Sign-In</small></span><b>→</b></a>
+          <button id="storeBrandSettings" class="admin-brand-trigger" type="button" aria-haspopup="dialog" aria-controls="storeBrandDialog">
+            <span class="admin-quick-icon" aria-hidden="true">✦</span>
+            <span><strong>Tên tiệm & logo</strong><small>Đồng bộ nhận diện trên cửa hàng</small></span><b aria-hidden="true">→</b>
+          </button>
+        </div>
+      </section>
+
+      <div id="adminToast" class="hidden mb-5 rounded-xl border p-3 text-sm" role="status" aria-live="polite"></div>
+      <div id="adminError" class="hidden mb-5 rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900" role="alert"></div>
+      <section id="limitedRoleNotice" class="editorial-panel mb-7 hidden p-5 text-sm" role="status">
+        Đăng nhập thành công. Công cụ quản lý món chỉ dành cho Chủ tiệm và Quản lý; các công cụ cho vai trò này sẽ xuất hiện ở giai đoạn tương ứng.
+      </section>
+
+      <section id="menuSection" class="editorial-panel overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2C1E16]/10 p-5 sm:p-6">
+          <div>
+            <h2 class="font-editorial text-3xl font-bold text-[#2C1E16]">Thực đơn</h2>
+            <p id="menuCount" class="text-xs text-[#2C1E16]/60"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="checkDuplicatesBtn" type="button" class="btn-outline px-4 py-2 text-xs font-semibold">Kiểm tra món trùng</button>
+            <button id="addItemBtn" type="button" class="btn-primary px-4 py-2 text-xs font-semibold">+ Thêm món</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 border-b border-[#2C1E16]/10 p-4 sm:grid-cols-4">
+          <label class="text-xs font-medium">Tìm món
+            <input id="menuSearch" type="search" class="admin-input mt-1" placeholder="Tên, mô tả, nguyên liệu..." />
+          </label>
+          <label class="text-xs font-medium">Danh mục
+            <select id="categoryFilter" class="admin-input mt-1"><option value="">Tất cả</option></select>
+          </label>
+          <label class="text-xs font-medium">Nguồn gốc
+            <select id="sourceFilter" class="admin-input mt-1">
+              <option value="">Tất cả</option><option>Pháp</option><option>Anh</option>
+            </select>
+          </label>
+          <label class="text-xs font-medium">Hiển thị
+            <select id="visibilityFilter" class="admin-input mt-1">
+              <option value="active">Đang quản lý</option><option value="all">Tất cả</option><option value="deleted">Thùng rác</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="bulkToolbar" class="hidden items-center gap-2 border-b border-[#2C1E16]/10 bg-[#F2ECE1] p-4">
+          <strong id="selectedCount" class="mr-2 text-xs"></strong>
+          <button type="button" data-bulk="show" class="btn-outline px-3 py-1.5 text-xs">Hiện</button>
+          <button type="button" data-bulk="hide" class="btn-outline px-3 py-1.5 text-xs">Ẩn</button>
+          <button type="button" data-bulk="available" class="btn-outline px-3 py-1.5 text-xs">Còn hàng</button>
+          <button type="button" data-bulk="unavailable" class="btn-outline px-3 py-1.5 text-xs">Hết hàng</button>
+          <select id="bulkCategory" class="admin-input max-w-48 py-1.5 text-xs"><option value="">Đổi danh mục...</option></select>
+          <select id="bulkLabel" class="admin-input max-w-40 py-1.5 text-xs"><option value="">Nhãn...</option></select>
+          <button type="button" data-bulk="add-label" class="btn-outline px-3 py-1.5 text-xs">Gán nhãn</button>
+          <button type="button" data-bulk="remove-label" class="btn-outline px-3 py-1.5 text-xs">Gỡ nhãn</button>
+          <button type="button" data-bulk="adjust-price" class="btn-outline px-3 py-1.5 text-xs">Điều chỉnh giá</button>
+          <button type="button" data-bulk="restore" class="hidden btn-outline px-3 py-1.5 text-xs">Khôi phục</button>
+          <button type="button" data-bulk="delete" class="btn-outline border-rose-300 px-3 py-1.5 text-xs text-rose-700">Xóa</button>
+          <button type="button" data-bulk="clear" class="ml-auto px-3 py-1.5 text-xs underline">Bỏ chọn</button>
+        </div>
+
+        <div class="admin-menu-table-wrap">
+          <table class="admin-menu-table text-left text-xs">
+            <colgroup>
+              <col class="admin-menu-select-column" />
+              <col class="admin-menu-name-column" />
+              <col class="admin-menu-category-column" />
+              <col class="admin-menu-source-column" />
+              <col class="admin-menu-price-column" />
+              <col class="admin-menu-status-column" />
+              <col class="admin-menu-actions-column" />
+            </colgroup>
+            <thead class="bg-[#FAF7F2] text-[#2C1E16]/70">
+              <tr>
+                <th class="px-4 py-3"><input id="selectAllItems" type="checkbox" aria-label="Chọn tất cả món đang hiển thị" /></th>
+                <th class="px-3 py-3">Món</th><th class="px-3 py-3">Danh mục</th>
+                <th class="px-3 py-3">Nguồn</th><th class="px-3 py-3">Giá (USD)</th>
+                <th class="px-3 py-3">Hiển thị / Tình trạng</th><th class="px-3 py-3 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminMenuTable" class="divide-y divide-[#2C1E16]/10"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="staffSection" class="editorial-panel mt-7 hidden p-5 sm:p-6">
+        <h2 class="font-editorial text-3xl font-bold text-[#2C1E16]">Tài khoản nhân viên</h2>
+        <p class="mb-4 text-xs text-[#2C1E16]/65">Chỉ Chủ tiệm được thêm, khóa hoặc gỡ quyền. Nhân viên đăng nhập bằng đúng email Google đã khai báo.</p>
+        <form id="staffForm" class="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_180px_auto]">
+          <label class="text-xs font-medium">Email Google
+            <input id="staffEmail" type="email" required autocomplete="off" class="admin-input mt-1" placeholder="nhanvien@example.com" />
+          </label>
+          <label class="text-xs font-medium">Vai trò
+            <select id="staffRole" class="admin-input mt-1">
+              <option value="manager">Quản lý</option><option value="staff">Nhân viên</option><option value="shipper">Shipper</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-primary px-4 py-2.5 text-xs font-semibold">Cấp quyền</button>
+        </form>
+        <div id="staffList" class="mt-5 divide-y divide-[#2C1E16]/10"></div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="storeBrandDialog" class="admin-dialog" aria-labelledby="storeBrandHeading">
+    <form id="storeBrandForm" class="admin-brand-form" novalidate>
+      <div class="admin-brand-dialog-heading">
+        <div>
+          <p class="admin-auth-step">Store identity</p>
+          <h2 id="storeBrandHeading" class="font-editorial">Tên tiệm & logo</h2>
+        </div>
+        <button id="closeStoreBrandDialog" class="btn-outline px-3 py-1 text-xs" type="button" aria-label="Đóng">×</button>
+      </div>
+      <label class="text-xs font-medium" for="storeNameInput">Tên tiệm
+        <input id="storeNameInput" class="admin-input mt-1" type="text" maxlength="80" required autocomplete="organization" />
+      </label>
+      <label class="text-xs font-medium" for="storeLogoPath">Đường dẫn logo trong assets hoặc URL HTTPS
+        <input id="storeLogoPath" class="admin-input mt-1" type="text" placeholder="assets/images/logo.png hoặc https://..." autocomplete="url" />
+      </label>
+      <div class="admin-brand-logo-field">
+        <label class="text-xs font-medium" for="storeLogoFile">Hoặc chọn logo (JPG, PNG, WebP; tối đa 20 MB)
+          <input id="storeLogoFile" class="admin-input mt-1" type="file" accept="image/jpeg,image/png,image/webp" />
+        </label>
+        <div class="admin-brand-preview" aria-live="polite">
+          <img id="storeLogoPreview" class="hidden" alt="Xem trước logo cửa hàng" />
+          <span id="storeLogoPlaceholder">Chưa chọn logo</span>
+        </div>
+        <button id="clearStoreLogoBtn" class="btn-outline px-3 py-2 text-xs font-semibold" type="button">Xóa logo</button>
+      </div>
+      <p class="admin-brand-save-note">Ảnh được tối ưu cục bộ rồi lưu cùng dữ liệu cửa hàng. Không sử dụng Firebase Storage.</p>
+      <p id="storeBrandMessage" class="hidden" role="status" aria-live="polite"></p>
+      <div class="admin-dialog-actions">
+        <button id="cancelStoreBrandBtn" class="btn-outline px-4 py-2 text-xs" type="button">Hủy</button>
+        <button id="saveStoreBrandBtn" class="btn-primary px-5 py-2 text-xs font-semibold" type="submit">Lưu nhận diện cửa hàng</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="itemDialog" class="admin-dialog">
+    <form id="menuItemForm" novalidate>
+      <div class="admin-dialog-form-content space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div><p class="text-xs font-semibold uppercase tracking-wider text-[#6B7A5E]">Thông tin món</p><h2 id="itemDialogTitle" class="font-editorial text-3xl font-bold">Thêm món</h2></div>
+        <button id="closeItemDialog" type="button" class="btn-outline px-3 py-1 text-xs">Đóng</button>
+      </div>
+      <input id="editItemId" type="hidden" />
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label class="text-xs font-medium">Tên món *<input id="itemName" class="admin-input mt-1" required maxlength="120" /></label>
+        <label class="text-xs font-medium">Tên phụ<input id="itemSubtitle" class="admin-input mt-1" maxlength="120" /></label>
+        <label class="text-xs font-medium">Danh mục *<select id="itemCategory" class="admin-input mt-1"></select></label>
+        <label class="text-xs font-medium">Nguồn gốc *<select id="itemSource" class="admin-input mt-1"><option>Pháp</option><option>Anh</option></select></label>
+        <label class="text-xs font-medium">Giá (USD)<input id="itemPrice" type="number" min="0" step="0.01" class="admin-input mt-1" placeholder="Để trống nếu chưa chốt" /></label>
+        <label class="text-xs font-medium">Giá khuyến mãi (USD)<input id="itemSalePrice" type="number" min="0" step="0.01" class="admin-input mt-1" /></label>
+      </div>
+      <label class="block text-xs font-medium">Mô tả ngắn *<input id="itemDescription" class="admin-input mt-1" required maxlength="300" /></label>
+      <label class="block text-xs font-medium">Mô tả chi tiết<textarea id="itemLongDescription" class="admin-input mt-1" rows="2"></textarea></label>
+      <label class="block text-xs font-medium">Thành phần chính (phân tách bằng dấu phẩy)<input id="itemIngredients" class="admin-input mt-1" /></label>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label class="text-xs font-medium">Nhãn (phân tách bằng dấu phẩy)
+          <input id="itemLabels" class="admin-input mt-1" placeholder="Mới, Best-seller, Theo mùa, Set" aria-describedby="allowedMenuTags itemLabelsError" />
+          <span id="allowedMenuTags" class="admin-field-help"></span>
+          <span id="itemLabelsError" class="admin-field-error hidden" role="status" aria-live="polite"></span>
+        </label>
+        <label class="text-xs font-medium">Tùy chọn (phân tách bằng dấu phẩy)<input id="itemOptions" class="admin-input mt-1" placeholder="Nóng, Lạnh, size..." /></label>
+        <label class="text-xs font-medium">Món gợi ý (mã món, phân tách bằng dấu phẩy)<input id="itemSuggestions" class="admin-input mt-1" /></label>
+        <label class="text-xs font-medium">Thứ tự hiển thị<input id="itemOrder" type="number" min="0" step="1" class="admin-input mt-1" /></label>
+      </div>
+      <fieldset><legend class="text-xs font-semibold">Dị ứng / thành phần cần lưu ý</legend><div id="allergenOptions" class="mt-2 flex flex-wrap gap-x-4 gap-y-2"></div>
+        <label class="mt-2 inline-flex items-center gap-2 text-xs"><input id="allergensConfirmed" type="checkbox" /> Đã kiểm tra thông tin dị ứng</label>
+      </fieldset>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label class="text-xs font-medium">Bảo quản<input id="itemStorage" class="admin-input mt-1" /></label>
+        <label class="text-xs font-medium">Ảnh phụ (HTTPS URL, tối đa 3; phân tách bằng dấu phẩy)<input id="itemExtraImages" class="admin-input mt-1" /></label>
+      </div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label class="text-xs font-medium">Ảnh chính — file JPG/PNG/WebP, tự tối ưu (tối đa 20 MB)
+          <input id="itemFile" type="file" accept="image/jpeg,image/png,image/webp" class="admin-input mt-1" />
+        </label>
+        <label class="text-xs font-medium">Hoặc đường dẫn assets / URL HTTPS
+          <input id="itemImage" type="text" class="admin-input mt-1" placeholder="assets/images/croissant.jpg hoặc https://..." />
+        </label>
+      </div>
+      <div class="space-y-2">
+        <div id="imgPreviewBox" class="admin-image-preview"><span>Chưa có ảnh</span></div>
+        <button id="clearImageBtn" type="button" class="btn-outline px-3 py-1 text-xs">Xóa ảnh hiện tại</button>
+      </div>
+      <p id="imageWarning" class="hidden text-xs text-amber-800" role="status"></p>
+      <div class="flex flex-wrap gap-5">
+        <label class="inline-flex items-center gap-2 text-xs"><input id="itemInStock" type="checkbox" /> Còn hàng</label>
+        <label class="inline-flex items-center gap-2 text-xs"><input id="itemVisible" type="checkbox" /> Hiển thị trên website</label>
+        <label class="inline-flex items-center gap-2 text-xs"><input id="itemDeliverable" type="checkbox" /> Giao được</label>
+      </div>
+      <p class="text-xs text-[#2C1E16]/60">Món chưa có giá hoặc chưa xác nhận thông tin dị ứng sẽ được giữ ẩn cho đến khi hoàn thiện.</p>
+      <p id="itemFormError" class="hidden text-sm text-rose-700" role="alert"></p>
+      </div>
+      <div class="admin-dialog-actions"><button id="cancelItemBtn" type="button" class="btn-outline px-4 py-2 text-xs">Hủy</button><button id="saveItemBtn" type="submit" class="btn-primary px-5 py-2 text-xs font-semibold">Lưu món</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="duplicateDialog" class="admin-dialog">
+    <div class="space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div><p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Cần kiểm tra</p><h2 class="font-editorial text-3xl font-bold">Món có thể bị trùng</h2></div>
+        <button id="closeDuplicateDialog" type="button" class="btn-outline px-3 py-1 text-xs">Đóng</button>
+      </div>
+      <p id="duplicateIntro" class="text-sm"></p>
+      <div id="duplicateCandidates" class="space-y-3"></div>
+      <p class="text-xs text-[#2C1E16]/65">Không có món nào bị xóa tự động. “Xóa món trùng” sẽ yêu cầu xác nhận và đưa món cũ vào thùng rác; “Giữ cả hai” ghi nhớ cặp này.</p>
+      <button id="cancelDuplicateSave" type="button" class="btn-outline px-4 py-2 text-xs">Hủy lưu món mới</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
