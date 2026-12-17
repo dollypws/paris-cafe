@@ -50,10 +50,15 @@
           <img data-store-logo class="store-brand-logo hidden" alt="" />
           <span class="font-editorial" data-store-name>paris-cafe</span><small>ADMIN STUDIO</small>
         </a>
+        <button id="storeBrandSettings" class="admin-brand-trigger admin-sidebar-brand-settings" type="button" aria-haspopup="dialog" aria-controls="storeBrandDialog">
+          <span class="admin-quick-icon" aria-hidden="true">✦</span>
+          <span><strong>Tên tiệm & logo</strong><small>Đồng bộ nhận diện trên cửa hàng</small></span><b aria-hidden="true">→</b>
+        </button>
         <p class="admin-sidebar-label">Workspace</p>
         <nav class="admin-sidebar-nav" aria-label="Điều hướng quản trị">
           <a href="#adminOverview" class="is-active"><span aria-hidden="true">⌂</span>Tổng quan</a>
           <a id="adminMenuNav" href="#menuSection"><span aria-hidden="true">▦</span>Thực đơn</a>
+          <a id="adminOrdersNav" href="#ordersSection"><span aria-hidden="true">▤</span>Đơn đặt hàng<span id="ordersNewCount" class="admin-nav-count hidden" aria-label="Đơn mới">0</span></a>
           <a id="adminStaffNav" href="#staffSection"><span aria-hidden="true">♙</span>Nhân viên</a>
         </nav>
         <div class="admin-sidebar-bottom">
@@ -66,7 +71,7 @@
         <div>
           <span class="admin-auth-step">Menu management</span>
           <h1 class="font-editorial">Bonjour, <span data-store-name>paris-cafe</span></h1>
-          <p>Trung tâm quản lý thực đơn và quyền truy cập.</p>
+          <p>Trung tâm quản lý đơn hàng, thực đơn và quyền truy cập.</p>
         </div>
         <div class="admin-topbar-actions">
           <span id="currentUserBadge" class="admin-user-badge"></span>
@@ -88,10 +93,6 @@
         <div class="admin-quick-links">
           <a id="adminMenuQuickLink" href="#menuSection"><span class="admin-quick-icon">▦</span><span><strong>Quản lý thực đơn</strong><small>Chỉnh sửa món, giá, ảnh và dị ứng</small></span><b>→</b></a>
           <a id="adminStaffQuickLink" href="#staffSection"><span class="admin-quick-icon">♙</span><span><strong>Quyền nhân viên</strong><small>Quản lý vai trò Google Sign-In</small></span><b>→</b></a>
-          <button id="storeBrandSettings" class="admin-brand-trigger" type="button" aria-haspopup="dialog" aria-controls="storeBrandDialog">
-            <span class="admin-quick-icon" aria-hidden="true">✦</span>
-            <span><strong>Tên tiệm & logo</strong><small>Đồng bộ nhận diện trên cửa hàng</small></span><b aria-hidden="true">→</b>
-          </button>
         </div>
       </section>
 
@@ -101,11 +102,22 @@
         Đăng nhập thành công. Công cụ quản lý món chỉ dành cho Chủ tiệm và Quản lý; các công cụ cho vai trò này sẽ xuất hiện ở giai đoạn tương ứng.
       </section>
 
+      <section id="ordersSection" class="editorial-panel admin-orders-section hidden" aria-labelledby="ordersHeading">
+        <div class="admin-orders-heading">
+          <div>
+            <p class="admin-auth-step">Live orders</p>
+            <h2 id="ordersHeading" class="font-editorial">Đơn đặt hàng</h2>
+          </div>
+          <span id="ordersLiveStatus" class="admin-orders-live" role="status" aria-live="polite">Đang kết nối…</span>
+        </div>
+        <div id="ordersList" class="admin-orders-list" aria-live="polite"></div>
+      </section>
+
       <section id="menuSection" class="editorial-panel overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2C1E16]/10 p-5 sm:p-6">
           <div>
             <h2 class="font-editorial text-3xl font-bold text-[#2C1E16]">Thực đơn</h2>
-            <p id="menuCount" class="text-xs text-[#2C1E16]/60"></p>
+            <p id="menuCount" class="hidden text-xs text-[#2C1E16]/60"></p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="checkDuplicatesBtn" type="button" class="btn-outline px-4 py-2 text-xs font-semibold">Kiểm tra món trùng</button>
