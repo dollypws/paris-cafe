@@ -2,7 +2,6 @@ export const MENU_CATEGORIES = {
   pains: "Pains",
   viennoiserie: "Viennoiseries",
   patisserie: "Pâtisseries",
-  sale: "Salé",
   boissons: "Boissons"
 };
 
@@ -18,7 +17,7 @@ export function createMenuItem(values = {}) {
     ten: values.ten || "",
     ten_phu: values.ten_phu || "",
     nguon: values.nguon || "Pháp",
-    danh_muc: values.danh_muc || "pains",
+    danh_muc: values.danh_muc === "sale" ? "patisserie" : (values.danh_muc || "pains"),
     mo_ta: values.mo_ta || "",
     mo_ta_chi_tiet: values.mo_ta_chi_tiet || "",
     nguyen_lieu: values.nguyen_lieu || [],

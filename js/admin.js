@@ -49,6 +49,7 @@ let currentUser = null;
 let currentRole = "";
 let menuItems = [];
 let orders = [];
+let collapsedOrderIds = new Set();
 let selectedIds = new Set();
 let unsubscribeMenu = null;
 let unsubscribeOrders = null;
@@ -585,6 +586,7 @@ function orderStatus(value) {
     "Chờ xác nhận": "pending",
     "Đang chuẩn bị": "preparing",
     "Hoàn tất": "completed",
+    "Đã xong": "completed",
     "Đã hủy": "cancelled"
   };
   const normalized = aliases[status] || status;
@@ -597,7 +599,7 @@ function orderStatusLabel(status) {
   return ({
     pending: "Chờ xử lý",
     preparing: "Đang chuẩn bị",
-    completed: "Hoàn tất",
+    completed: "Đã xong",
     cancelled: "Đã hủy"
   })[status];
 }
@@ -632,6 +634,9 @@ function renderOrders() {
   newCount.classList.toggle("hidden", pendingCount === 0);
   byId("ordersLiveStatus").textContent = `Đang trực tuyến · ${orders.length} đơn`;
 
+  const currentOrderIds = new Set(orders.map((order) => order.id));
+  collapsedOrderIds = new Set([...collapsedOrderIds].filter((id) => currentOrderIds.has(id)));
+
   byId("ordersList").innerHTML = orders.length
     ? orders.map((order) => {
       const status = orderStatus(order.status);
@@ -647,48 +652,71 @@ function renderOrders() {
         : status === "preparing"
           ? ["preparing", "completed", "cancelled"]
           : [status];
+      const detailsId = `order-details-${order.id}`;
+      const isCollapsed = collapsedOrderIds.has(order.id);
       return `<article class="admin-order-card">
         <div class="admin-order-topline">
           <div>
             <h3>Đơn #${escapeHtml(order.id)}</h3>
             <time>${escapeHtml(formatOrderDate(order.createdAt))}</time>
           </div>
-          <span class="admin-order-status is-${status}">${escapeHtml(orderStatusLabel(status))}</span>
+          <div class="admin-order-header-actions">
+            <span class="admin-order-status is-${status}">${escapeHtml(orderStatusLabel(status))}</span>
+            <button class="admin-order-toggle" type="button" data-order-toggle="${escapeHtml(order.id)}" aria-expanded="${!isCollapsed}" aria-controls="${escapeHtml(detailsId)}" aria-label="${isCollapsed ? "Mở" : "Thu gọn"} đơn ${escapeHtml(order.id)}">
+              <svg class="admin-order-toggle-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
         </div>
-        <div class="admin-order-details">
-          <section>
-            <h4>Khách hàng</h4>
-            <p><strong>${escapeHtml(customer.name || "Chưa cung cấp tên")}</strong></p>
-            <p>Điện thoại: ${escapeHtml(customer.phone || "Chưa cung cấp")}</p>
-            <p>Email / địa chỉ: ${escapeHtml(emailOrAddress)}</p>
-            ${customer.email && customer.email !== emailOrAddress ? `<p>Email: ${escapeHtml(customer.email)}</p>` : ""}
-            ${note ? `<p>Ghi chú: ${escapeHtml(note)}</p>` : ""}
-          </section>
-          <section>
-            <h4>Món đã đặt</h4>
-            ${items.length ? `<ul>${items.map((item) => {
-              const name = item.name || item.ten || "Món";
-              const quantity = Number(item.quantity ?? item.so_luong) || 0;
-              const unitPrice = item.unitPrice ?? item.gia_don_vi;
-              const options = Array.isArray(item.tuy_chon) && item.tuy_chon.length
-                ? ` · ${item.tuy_chon.join(", ")}`
-                : "";
-              return `<li>${escapeHtml(name)}${escapeHtml(options)} × ${quantity} <span>${escapeHtml(formatOrderAmount(unitPrice))}</span></li>`;
-            }).join("")}</ul>` : '<p>Không có thông tin món.</p>'}
-          </section>
-        </div>
-        <div class="admin-order-footer">
-          <strong>Tổng cộng <span>${escapeHtml(formatOrderAmount(amount))}</span></strong>
-          <label>Trạng thái
-            <select class="admin-input" data-order-status="${escapeHtml(order.id)}" data-current-status="${status}" aria-label="Trạng thái đơn ${escapeHtml(order.id)}" ${status === "completed" || status === "cancelled" ? "disabled" : ""}>
-              ${nextStatuses.map((nextStatus) => `<option value="${nextStatus}" ${nextStatus === status ? "selected" : ""}>${orderStatusLabel(nextStatus)}</option>`).join("")}
-            </select>
-          </label>
+        <div id="${escapeHtml(detailsId)}" class="admin-order-content"${isCollapsed ? " hidden" : ""}>
+          <div class="admin-order-details">
+            <section>
+              <h4>Khách hàng</h4>
+              <p><strong>${escapeHtml(customer.name || "Chưa cung cấp tên")}</strong></p>
+              <p>Điện thoại: ${escapeHtml(customer.phone || "Chưa cung cấp")}</p>
+              <p>Email / địa chỉ: ${escapeHtml(emailOrAddress)}</p>
+              ${customer.email && customer.email !== emailOrAddress ? `<p>Email: ${escapeHtml(customer.email)}</p>` : ""}
+              ${note ? `<p>Ghi chú: ${escapeHtml(note)}</p>` : ""}
+            </section>
+            <section>
+              <h4>Món đã đặt</h4>
+              ${items.length ? `<ul>${items.map((item) => {
+                const name = item.name || item.ten || "Món";
+                const quantity = Number(item.quantity ?? item.so_luong) || 0;
+                const unitPrice = item.unitPrice ?? item.gia_don_vi;
+                const options = Array.isArray(item.tuy_chon) && item.tuy_chon.length
+                  ? ` · ${item.tuy_chon.join(", ")}`
+                  : "";
+                return `<li>${escapeHtml(name)}${escapeHtml(options)} × ${quantity} <span>${escapeHtml(formatOrderAmount(unitPrice))}</span></li>`;
+              }).join("")}</ul>` : '<p>Không có thông tin món.</p>'}
+            </section>
+          </div>
+          <div class="admin-order-footer">
+            <strong>Tổng cộng <span>${escapeHtml(formatOrderAmount(amount))}</span></strong>
+            <label>Trạng thái
+              <select class="admin-input" data-order-status="${escapeHtml(order.id)}" data-current-status="${status}" aria-label="Trạng thái đơn ${escapeHtml(order.id)}" ${status === "completed" || status === "cancelled" ? "disabled" : ""}>
+                ${nextStatuses.map((nextStatus) => `<option value="${nextStatus}" ${nextStatus === status ? "selected" : ""}>${orderStatusLabel(nextStatus)}</option>`).join("")}
+              </select>
+            </label>
+          </div>
         </div>
       </article>`;
     }).join("")
     : '<div class="admin-orders-empty">Chưa có đơn đặt hàng nào.</div>';
 }
+
+byId("ordersList").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-order-toggle]");
+  if (!button) return;
+
+  const orderId = button.dataset.orderToggle;
+  const content = byId(button.getAttribute("aria-controls"));
+  const isExpanded = button.getAttribute("aria-expanded") === "true";
+  button.setAttribute("aria-expanded", String(!isExpanded));
+  button.setAttribute("aria-label", `${isExpanded ? "Mở" : "Thu gọn"} đơn ${orderId}`);
+  content.hidden = isExpanded;
+  if (isExpanded) collapsedOrderIds.add(orderId);
+  else collapsedOrderIds.delete(orderId);
+});
 
 byId("ordersList").addEventListener("change", async (event) => {
   const select = event.target.closest("[data-order-status]");

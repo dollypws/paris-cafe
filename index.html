@@ -8,7 +8,7 @@
   <title>paris-cafe — Boulangerie, Pâtisserie & Coffee House</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./js/storefront/image-fallbacks.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/variables.css" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
@@ -23,7 +23,6 @@
         <a href="#menu" class="nav-link">Thực đơn</a>
         <a href="#story" class="nav-link">Câu chuyện</a>
         <a href="#booking" class="nav-link">Đặt bàn</a>
-        <a href="#careers" class="nav-link">Tuyển dụng</a>
         <a href="#contact" class="nav-link">Liên hệ</a>
       </nav>
       <div class="flex items-center gap-2">
@@ -34,36 +33,37 @@
         </button>
       </div>
     </div>
+    <div class="symbol-divider site-header-symbol-divider" aria-hidden="true">
+      <span class="symbol-divider-line"></span>
+      <span class="symbol-divider-mark">๑ ♡ ๑</span>
+      <span class="symbol-divider-line"></span>
+    </div>
   </header>
 
   <main>
     <section id="home" class="store-container py-6 sm:py-9">
       <div class="hero-card storefront-hero">
-        <div class="hero-copy">
-          <span class="hero-tag">Boulangerie • Pâtisserie • Coffee</span>
-          <h1 class="font-editorial">Một góc Paris, nướng mới mỗi ngày.</h1>
+        <img class="hero-banner-image" src="./sample/hero-banner.jpg" alt="Bakery & Cafe" fetchpriority="high" />
+      </div>
+      <div class="hero-details">
+        <div class="hero-bottom-copy">
           <p>Những lớp bột cán bơ, bánh ngọt thủ công và tách cà phê được làm với sự chăm chút — mời bạn ghé tiệm hoặc khám phá thực đơn.</p>
-          <div class="flex flex-wrap gap-3">
+          <div class="flex flex-wrap justify-center gap-3">
             <a href="#menu" class="btn-primary px-6 py-3 font-semibold">Khám phá thực đơn</a>
             <a href="#booking" class="btn-outline px-5 py-3 font-semibold">Đặt bàn</a>
           </div>
-          <div class="hero-facts">
-            <div><span id="openStatus" class="fact-value">Giờ mở cửa đang cập nhật</span><span class="fact-label">Trạng thái hôm nay</span></div>
-            <div><span class="fact-value">Nướng thủ công</span><span class="fact-label">Bánh & viennoiseries</span></div>
-            <div><span class="fact-value">Giao hàng $0</span><span class="fact-label">Shipper của tiệm · trong khu vực</span></div>
-          </div>
         </div>
-        <figure class="hero-photo">
-          <img src="./sample/food-image/pink-strawberry-cake.2.png" data-fallback-src="./sample/food-image/pink-strawberry-cake..png" alt="Bánh kem dâu tây phủ kem tươi" fetchpriority="high" />
-          <img class="hero-accent-food" src="./sample/food-image/pastel-macarons.png" alt="" aria-hidden="true" />
-          <figcaption>Bánh ngọt thủ công · nướng mới mỗi ngày</figcaption>
-        </figure>
-      </div>
-      <div class="quick-info-strip">
-        <span id="todayHours">Giờ hôm nay: đang cập nhật</span>
-        <a data-contact="phone" class="quick-contact" href="#" aria-disabled="true">Gọi tiệm</a>
-        <a data-contact="directions" class="quick-contact" href="#" aria-disabled="true">Chỉ đường</a>
-        <a href="#menu" class="quick-contact">Đặt món</a>
+        <div class="symbol-divider hero-info-divider" aria-hidden="true">
+          <span class="symbol-divider-line"></span>
+          <span class="symbol-divider-mark">๑ ♡ ๑</span>
+          <span class="symbol-divider-line"></span>
+        </div>
+        <div class="quick-info-strip">
+          <span id="todayHours">Giờ hôm nay: đang cập nhật</span>
+          <a data-contact="phone" class="quick-contact" href="#" aria-disabled="true">Gọi tiệm</a>
+          <a data-contact="directions" class="quick-contact" href="#" aria-disabled="true">Chỉ đường</a>
+          <a href="#menu" class="quick-contact">Đặt món</a>
+        </div>
       </div>
     </section>
 
@@ -144,44 +144,48 @@
 
     <section id="story" class="store-container section-space">
       <div class="story-panel">
-        <div class="story-images">
-          <img src="./sample/food-image/berry-tart.png" data-fallback-src="./sample/food-image/chocolate-cake-slice.png" alt="Bánh tart trái cây tươi" loading="lazy" />
-          <img src="./sample/food-image/egg-tart.png" data-fallback-src="./sample/food-image/burnt-cheesecake.png" alt="Bánh tart trứng nướng" loading="lazy" />
+        <div class="story-top">
+          <div class="story-heading">
+            <p class="editorial-kicker">Notre savoir-faire</p>
+            <div class="story-tags" aria-label="Tinh thần của tiệm">
+              <span>ATMOSPHERE</span>
+              <span>TASTE</span>
+              <span>QUALITY</span>
+              <span>VISUAL</span>
+            </div>
+            <h2 class="font-editorial">Chậm rãi từ men tự nhiên đến từng lớp bột.</h2>
+          </div>
+          <div class="story-top-aside">
+            <p class="story-intro-copy"><span data-store-name>paris-cafe</span> lấy cảm hứng từ boulangerie và pâtisserie Pháp, đồng thời dành chỗ cho những món bánh và thức uống Anh được yêu thích.</p>
+            <div class="story-images">
+              <img src="./sample/food-image/berry-tart.png" data-fallback-src="./sample/food-image/chocolate-cake-slice.png" alt="Bánh tart trái cây tươi" loading="lazy" />
+              <img src="./sample/food-image/egg-tart.png" data-fallback-src="./sample/food-image/burnt-cheesecake.png" alt="Bánh tart trứng nướng" loading="lazy" />
+            </div>
+          </div>
         </div>
-        <div class="story-copy">
-          <p class="editorial-kicker">Notre savoir-faire</p>
-          <h2 class="font-editorial">Chậm rãi từ men tự nhiên đến từng lớp bột.</h2>
-          <p><span data-store-name>paris-cafe</span> lấy cảm hứng từ boulangerie và pâtisserie Pháp, đồng thời dành chỗ cho những món bánh và thức uống Anh được yêu thích. Chúng tôi trân trọng nguyên liệu, thời gian ủ và niềm vui sẻ chia quanh một chiếc bàn.</p>
-          <a href="#location" class="text-link">Ghé thăm cửa hàng <span aria-hidden="true">→</span></a>
+        <div class="story-bottom">
+          <div class="story-stats" aria-label="Ba điều làm nên tinh thần của tiệm">
+            <div class="story-stat">
+              <strong>15</strong>
+              <span class="story-stat-caption">nét chấm phá</span>
+            </div>
+            <div class="story-stat">
+              <strong>3</strong>
+              <span class="story-stat-caption">điều tiệm trân trọng</span>
+            </div>
+            <div class="story-stat">
+              <strong>24</strong>
+              <span class="story-stat-caption">khoảnh khắc sẻ chia</span>
+            </div>
+          </div>
+          <div class="story-cycle">
+            <p class="editorial-kicker">Du four à la table</p>
+            <h3>Từ lò nướng đến bàn ăn.</h3>
+            <p>Chúng tôi trân trọng nguyên liệu, thời gian ủ và niềm vui sẻ chia quanh một chiếc bàn.</p>
+            <a href="#location" class="text-link story-cta">Ghé thăm cửa hàng <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
-    </section>
-
-    <section id="careers" class="store-container section-space career-section">
-      <div class="career-hero">
-        <div class="career-hero-copy">
-          <p class="editorial-kicker">Rejoignez notre équipe</p>
-          <h2 class="font-editorial">Cùng tạo nên những ngày thật ngon.</h2>
-          <p>Chúng tôi yêu sự tỉ mỉ, lòng hiếu khách và niềm vui làm ra những điều tử tế. Khám phá cơ hội đang được tuyển tại <span data-store-name>paris-cafe</span>.</p>
-        </div>
-        <form id="careerSearchForm" class="career-search">
-          <label>Từ khóa
-            <input id="careerKeyword" type="search" placeholder="Ví dụ: barista, pastry…" />
-          </label>
-          <label>Địa điểm
-            <select id="careerLocation"><option value="">Tất cả địa điểm</option></select>
-          </label>
-          <button type="submit" class="btn-primary">Tìm cơ hội</button>
-        </form>
-        <p id="careerKeywords" class="career-keywords"></p>
-      </div>
-      <div class="career-section-heading">
-        <p class="editorial-kicker">Les opportunités</p>
-        <h2 class="font-editorial">Cơ hội nghề nghiệp</h2>
-        <p>Danh sách được cập nhật theo nhu cầu tuyển dụng thực tế của tiệm.</p>
-      </div>
-      <div id="careerCategories" class="career-categories"></div>
-      <div id="careerResults" class="career-list" aria-live="polite"></div>
     </section>
 
     <section id="booking" class="store-container section-space">
@@ -295,7 +299,7 @@
         </a>
         <p class="footer-description">Boulangerie, pâtisserie & coffee house — bánh thủ công, cà phê và những cuộc gặp gỡ ấm áp.</p>
       </div>
-      <div><h2>Khám phá</h2><a href="#menu">Thực đơn</a><a href="#booking">Đặt bàn</a><a href="#story">Câu chuyện</a><a href="#careers">Tuyển dụng</a></div>
+      <div><h2>Khám phá</h2><a href="#menu">Thực đơn</a><a href="#booking">Đặt bàn</a><a href="#story">Câu chuyện</a></div>
       <div><h2>Liên hệ</h2><span id="footerAddress">Địa chỉ đang cập nhật</span><span id="footerHours">Giờ hoạt động đang cập nhật</span><span id="footerPhone">Hotline đang cập nhật</span><a href="#contact">Bản đồ & liên hệ</a></div>
       <div><h2>Theo dõi</h2><a data-social="facebook" href="#" aria-disabled="true">Facebook</a><a data-social="instagram" href="#" aria-disabled="true">Instagram</a><a href="mailto:" id="footerEmail" aria-disabled="true">Email</a></div>
     </div>

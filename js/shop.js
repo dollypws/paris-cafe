@@ -41,7 +41,6 @@ let hasLiveMenu = false;
 let cart = [];
 let selectedCategory = "";
 let selectedAllergens = new Set();
-let selectedCareerCategory = "";
 let activeDetailItem = null;
 let toastTimer = 0;
 let storeName = STOREFRONT_CONFIG.name;
@@ -83,6 +82,35 @@ function resolveImageSrc(value, category = "") {
     return categoryImages[category] || fallbackImage;
   }
   return categoryImages[category] || fallbackImage;
+}
+
+function imageHasTransparentPixels(image) {
+  const size = 32;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return false;
+  context.drawImage(image, 0, 0, size, size);
+  const pixels = context.getImageData(0, 0, size, size).data;
+  let transparentPixels = 0;
+  for (let index = 3; index < pixels.length; index += 4) {
+    if (pixels[index] < 245) transparentPixels += 1;
+  }
+  return transparentPixels / (size * size) > 0.02;
+}
+
+function updateMenuImagePresentation(image) {
+  const frame = image.closest(".menu-grid-image");
+  if (!frame) return;
+  const source = image.currentSrc || image.src;
+  const isSampleCutout = /\/sample\/(?:food-image|drink-images)\//.test(source);
+  let isCutout = isSampleCutout;
+  if (!isCutout && image.complete && image.naturalWidth && isSafeEmbeddedImage(source)) {
+    isCutout = imageHasTransparentPixels(image);
+  }
+  frame.classList.toggle("has-cutout", isCutout);
+  frame.classList.toggle("has-photo", !isCutout);
 }
 
 function isSafeEmbeddedImage(value) {
@@ -535,11 +563,16 @@ function renderMenu() {
   }
 
   grid.innerHTML = visibleItems.map(renderMenuItem).join("");
+  grid.querySelectorAll(".menu-food-image").forEach((image) => {
+    image.addEventListener("load", () => updateMenuImagePresentation(image));
+    if (image.complete && image.naturalWidth) updateMenuImagePresentation(image);
+  });
 }
 
 function renderMenuItem(item) {
   const image = resolveImageSrc(item.anh, item.danh_muc);
   const imageFallback = imageFallbackFor(item.danh_muc);
+  const isCutoutImage = /\/sample\/(?:food-image|drink-images)\//.test(image);
   const price = effectivePrice(item);
   const canOrder = hasLiveMenu && item.hien_thi && item.con_hang && Number.isFinite(price);
   const badges = [
@@ -553,7 +586,7 @@ function renderMenuItem(item) {
 
   return `
     <article class="menu-card menu-grid-card">
-      <button type="button" class="menu-image-button menu-grid-image" data-open-item="${escapeHtml(item.id)}" aria-label="Xem chi tiết ${escapeHtml(item.ten)}">
+      <button type="button" class="menu-image-button menu-grid-image ${isCutoutImage ? "has-cutout" : "has-photo"}" data-open-item="${escapeHtml(item.id)}" aria-label="Xem chi tiết ${escapeHtml(item.ten)}">
         <img class="menu-food-image" src="${escapeHtml(image)}" data-fallback-src="${escapeHtml(imageFallback)}" alt="${item.anh ? escapeHtml(item.ten) : ""}" loading="lazy" />
       </button>
       <div class="menu-grid-copy">
@@ -1074,82 +1107,6 @@ async function submitReservation(event) {
   }
 }
 
-function initializeCareerBoard() {
-  const locations = [...new Set((STOREFRONT_CONFIG.careers.openings || [])
-    .map((opening) => String(opening.location || "").trim())
-    .filter(Boolean))].sort((left, right) => left.localeCompare(right, "vi"));
-  $("#careerLocation").innerHTML = `<option value="">Tất cả địa điểm</option>${locations
-    .map((location) => `<option value="${escapeHtml(location)}">${escapeHtml(location)}</option>`)
-    .join("")}`;
-  $("#careerSearchForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    renderCareers();
-  });
-  $("#careerKeyword").addEventListener("input", renderCareers);
-  $("#careerLocation").addEventListener("change", renderCareers);
-  $("#careerCategories").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-career-category]");
-    if (!button) return;
-    selectedCareerCategory = button.dataset.careerCategory;
-    renderCareers();
-  });
-  renderCareers();
-}
-
-function renderCareers() {
-  const openings = Array.isArray(STOREFRONT_CONFIG.careers.openings)
-    ? STOREFRONT_CONFIG.careers.openings.filter((opening) => opening && String(opening.title || "").trim())
-    : [];
-  const categories = [...new Set(openings.map((opening) => String(opening.category || "").trim()).filter(Boolean))];
-  if (!categories.includes(selectedCareerCategory)) selectedCareerCategory = "";
-  $("#careerCategories").innerHTML = categories.map((category) => {
-    const count = openings.filter((opening) => opening.category === category).length;
-    const active = selectedCareerCategory === category;
-    return `<button type="button" class="career-category ${active ? "is-active" : ""}" data-career-category="${escapeHtml(category)}" aria-pressed="${active}">
-      <strong>${escapeHtml(category)}</strong><span>${count} vị trí</span>
-    </button>`;
-  }).join("");
-
-  const keywords = [...new Set(openings.flatMap((opening) => opening.keywords || []).map((word) => String(word).trim()).filter(Boolean))];
-  $("#careerKeywords").textContent = keywords.length
-    ? `Đang tuyển: ${keywords.join(" · ")}`
-    : "Cơ hội tuyển dụng sẽ xuất hiện tại đây khi tiệm cập nhật vị trí.";
-
-  const search = normalizeText($("#careerKeyword").value);
-  const location = $("#careerLocation").value;
-  const visible = openings.filter((opening) => {
-    const searchable = normalizeText([
-      opening.title,
-      opening.category,
-      opening.location,
-      opening.employmentType,
-      opening.description,
-      ...(opening.keywords || [])
-    ].join(" "));
-    return (!selectedCareerCategory || opening.category === selectedCareerCategory) &&
-      (!location || opening.location === location) &&
-      (!search || searchable.includes(search));
-  });
-
-  $("#careerResults").innerHTML = visible.length
-    ? visible.map((opening) => {
-      const email = STOREFRONT_CONFIG.email.trim();
-      const subject = encodeURIComponent(`Ứng tuyển ${opening.title} — ${storeName}`);
-      const body = encodeURIComponent(`Vị trí: ${opening.title}\nHọ tên:\nSố điện thoại:\n`);
-      return `<article class="career-card">
-        <div class="career-brand-mark" aria-hidden="true">p</div>
-        <div class="career-card-copy">
-          <p class="editorial-kicker">${escapeHtml(opening.category || storeName)}</p>
-          <h3>${escapeHtml(opening.title)}</h3>
-          <p>${escapeHtml(opening.description || "Liên hệ tiệm để biết thêm về vị trí này.")}</p>
-          <div class="career-meta"><span>${escapeHtml(opening.location || "Địa điểm đang cập nhật")}</span><span>${escapeHtml(opening.employmentType || "Hình thức trao đổi khi ứng tuyển")}</span></div>
-        </div>
-        <a class="btn-outline career-apply ${email ? "" : "is-disabled"}" href="${email ? `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}` : "#"}" ${email ? "" : 'aria-disabled="true" tabindex="-1"'}>Ứng tuyển qua email</a>
-      </article>`;
-    }).join("")
-    : `<div class="career-empty"><h3 class="font-editorial">${openings.length ? "Chưa tìm thấy cơ hội phù hợp" : "Hiện chưa có vị trí tuyển dụng"}</h3><p>${openings.length ? "Thử đổi từ khóa, địa điểm hoặc danh mục." : "Tiệm sẽ đăng vị trí tại đây khi có nhu cầu tuyển dụng. Thông tin ứng tuyển sẽ được cấu hình cùng địa chỉ email của cửa hàng."}</p></div>`;
-}
-
 function submitContactMessage(event) {
   event.preventDefault();
   const email = STOREFRONT_CONFIG.email.trim();
@@ -1170,7 +1127,6 @@ function submitContactMessage(event) {
 
 function initializeEvents() {
   initializeFilters();
-  initializeCareerBoard();
   $("#featuredCategories").addEventListener("click", (event) => {
     const button = event.target.closest("[data-category-jump]");
     if (!button) return;

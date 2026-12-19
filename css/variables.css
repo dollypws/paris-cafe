@@ -32,4 +32,12 @@
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-pill: 9999px;
+
+  /* Shared storefront geometry */
+  --radius-section: 0px;
+  --radius-frame: 4px;
+  --radius-control: 4px;
+  --radius-tag: 4px;
+  --radius-round: 9999px;
+  --radius-icon: 50%;
 }

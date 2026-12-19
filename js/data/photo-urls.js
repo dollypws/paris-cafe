@@ -11,7 +11,6 @@ export const MENU_CATEGORY_PHOTOS = Object.freeze({
   pains: BAKERY_PHOTOS.bread,
   viennoiserie: BAKERY_PHOTOS.croissant,
   patisserie: BAKERY_PHOTOS.pastry,
-  sale: BAKERY_PHOTOS.cafe,
   boissons: BAKERY_PHOTOS.coffee
 });
 
