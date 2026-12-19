@@ -1,0 +1,1 @@
+Only read/edit requested files. Don't scan the whole repo. Keep replies concise. Never repeat unchanged code
