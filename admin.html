@@ -44,26 +44,6 @@
       <button id="deniedSignOutBtn" type="button" class="btn-outline mt-6 px-5 py-2.5 text-sm font-semibold">Về trang đăng nhập</button>
     </section>
 
-    <section id="publicAdminPanel" class="editorial-panel admin-public-panel hidden" aria-labelledby="publicAdminHeading">
-      <header class="admin-public-header">
-        <div>
-          <p class="admin-auth-step">Chế độ công khai · chỉ xem</p>
-          <h1 id="publicAdminHeading" class="font-editorial">Thực đơn paris-cafe</h1>
-          <p>Danh sách các món đang hiển thị trên cửa hàng.</p>
-        </div>
-        <div class="admin-public-actions">
-          <button id="publicAdminSignInBtn" type="button" class="btn-outline px-4 py-2 text-sm font-semibold">Đăng nhập quản trị</button>
-          <a href="index.html" class="btn-outline px-4 py-2 text-sm font-semibold">Xem cửa hàng</a>
-          <p id="publicAuthMessage" class="admin-public-auth-message" role="status" aria-live="polite"></p>
-        </div>
-      </header>
-      <section aria-labelledby="publicMenuHeading">
-        <h2 id="publicMenuHeading" class="admin-public-menu-heading">Món đang hiển thị</h2>
-        <p id="publicMenuStatus" class="admin-public-menu-status" role="status" aria-live="polite">Đang tải thực đơn…</p>
-        <div id="publicMenuList" class="admin-public-menu"></div>
-      </section>
-    </section>
-
     <div id="adminApp" class="admin-app-layout hidden">
       <aside class="admin-sidebar">
         <a href="index.html" class="admin-sidebar-brand">
@@ -95,7 +75,6 @@
         </div>
         <div class="admin-topbar-actions">
           <span id="currentUserBadge" class="admin-user-badge"></span>
-          <button id="adminAccessToggle" type="button" class="btn-outline admin-access-toggle hidden px-3 py-2 text-xs font-semibold" aria-pressed="false">Riêng tư</button>
           <a href="index.html" class="btn-outline px-4 py-2 text-sm font-semibold">Xem cửa hàng</a>
           <button id="signOutBtn" type="button" class="btn-outline px-4 py-2 text-sm font-semibold">Đăng xuất</button>
         </div>
@@ -104,7 +83,7 @@
       <section id="adminOverview" class="admin-overview">
         <div class="admin-overview-heading">
           <div><p class="admin-auth-step">Store overview</p><h2 class="font-editorial">Tổng quan</h2></div>
-          <span class="admin-overview-date">Dữ liệu thực từ danh mục đang quản lý</span>
+          <span id="adminOverviewDataNote" class="admin-overview-date">Dữ liệu thực từ danh mục đang quản lý</span>
         </div>
         <div id="adminMenuStats" class="admin-stat-grid">
           <article class="admin-stat-card"><span>Tổng món</span><strong id="adminMenuStat" class="admin-number">0</strong><small>Trong danh mục</small></article>

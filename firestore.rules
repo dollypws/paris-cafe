@@ -166,21 +166,6 @@ service cloud.firestore {
         && data.payment_status == 'Chưa thanh toán';
     }
 
-    match /settings/adminAccess {
-      function validAdminAccess(data) {
-        return data.keys().hasAll(['mode', 'updatedAt'])
-          && data.keys().hasOnly(['mode', 'updatedAt'])
-          && data.mode in ['private', 'public']
-          && data.updatedAt is timestamp
-          && data.updatedAt == request.time;
-      }
-
-      allow get: if true;
-      allow list: if false;
-      allow create, update: if isOwner() && validAdminAccess(request.resource.data);
-      allow delete: if false;
-    }
-
     function validOrderStatusTransition(currentStatus, nextStatus) {
       return (currentStatus in ['pending', 'Chờ xác nhận']
           && nextStatus in ['preparing', 'cancelled'])
@@ -247,7 +232,8 @@ service cloud.firestore {
     }
 
     match /menu_items/{itemId} {
-      allow get, list: if canManageMenu() || resource.data.hien_thi == true;
+      allow get, list: if canManageMenu()
+        || resource.data.hien_thi == true;
       allow create: if canManageMenu() && validMenuItem(request.resource.data, itemId);
       allow update: if canManageMenu()
         && request.resource.data.id == resource.data.id
