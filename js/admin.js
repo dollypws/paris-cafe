@@ -14,10 +14,12 @@ import {
   doc,
   getDoc,
   onSnapshot,
+  query,
   runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
   writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { photoForCategory } from "./data/photo-urls.js";
@@ -37,6 +39,7 @@ const staffRef = collection(db, "staff");
 const menuRef = collection(db, "menu_items");
 const ordersRef = collection(db, "orders");
 const storefrontSettingsRef = doc(db, "config", "storefront");
+const adminAccessRef = doc(db, "settings", "adminAccess");
 const MAX_SOURCE_IMAGE_BYTES = 20 * 1024 * 1024;
 const MAX_EMBEDDED_IMAGE_BYTES = 450 * 1024;
 const MAX_EMBEDDED_IMAGE_DATA_URL_LENGTH = 620_000;
@@ -56,6 +59,7 @@ let unsubscribeOrders = null;
 let unsubscribeStaff = null;
 let unsubscribeOwnRole = null;
 let unsubscribeStorefrontSettings = null;
+let unsubscribePublicMenu = null;
 let inactivityTimer = 0;
 let pendingDuplicate = null;
 let editingItem = null;
@@ -75,6 +79,10 @@ let isPreparingStoreLogo = false;
 let storeBrandDialogSession = 0;
 let itemDialogSession = 0;
 let deniedAfterSignOut = false;
+let adminAccessMode = "private";
+let adminAccessReady = false;
+let adminAccessLoadError = "";
+let isSavingAdminAccess = false;
 let storeBrand = {
   name: STOREFRONT_CONFIG.name,
   logoUrl: STOREFRONT_CONFIG.logoUrl || ""
@@ -83,6 +91,7 @@ let storeBrand = {
 const byId = (id) => document.getElementById(id);
 const authPanel = byId("authPanel");
 const deniedPanel = byId("deniedPanel");
+const publicAdminPanel = byId("publicAdminPanel");
 const adminApp = byId("adminApp");
 const menuTable = byId("adminMenuTable");
 const itemDialog = byId("itemDialog");
@@ -280,10 +289,99 @@ function roleLabel(role) {
   return ({ owner: "Chủ tiệm", manager: "Quản lý", staff: "Nhân viên", shipper: "Shipper" })[role] || "Không rõ";
 }
 
+function updateAdminAccessToggle() {
+  const button = byId("adminAccessToggle");
+  const isOwner = currentRole === "owner";
+  const currentLabel = adminAccessMode === "public" ? "Công khai" : "Riêng tư";
+  const nextLabel = adminAccessMode === "public" ? "Riêng tư" : "Công khai";
+  button.classList.toggle("hidden", !isOwner);
+  button.textContent = currentLabel;
+  button.setAttribute("aria-label", `Chế độ truy cập: ${currentLabel}. Nhấn để chuyển sang ${nextLabel}.`);
+  button.setAttribute("aria-pressed", String(adminAccessMode === "public"));
+  button.title = adminAccessReady ? `Chuyển sang chế độ ${nextLabel}` : "Không thể đọc chế độ truy cập quản trị.";
+  button.disabled = !adminAccessReady || isSavingAdminAccess;
+}
+
 function setAuthView(view) {
   authPanel.classList.toggle("hidden", view !== "auth");
   deniedPanel.classList.toggle("hidden", view !== "denied");
+  byId("publicAdminPanel").classList.toggle("hidden", view !== "public");
   adminApp.classList.toggle("hidden", view !== "app");
+}
+
+function renderPublicMenu(items) {
+  byId("publicMenuList").innerHTML = items.length
+    ? items.map((item) => {
+      const image = safeImageUrl(item.anh) || photoForCategory(item.danh_muc);
+      const price = item.gia_khuyen_mai ?? item.gia;
+      return `<article class="admin-public-menu-card">
+        <img src="${escapeHtml(image)}" alt="" />
+        <div class="admin-public-menu-copy">
+          <h3>${escapeHtml(item.ten)}</h3>
+          <p>${escapeHtml(MENU_CATEGORIES[item.danh_muc] || item.danh_muc)} · ${item.con_hang ? "Còn hàng" : "Hết hàng"}</p>
+          ${item.mo_ta ? `<p>${escapeHtml(item.mo_ta)}</p>` : ""}
+          <strong>${formatOrderAmount(price)}</strong>
+        </div>
+      </article>`;
+    }).join("")
+    : "";
+}
+
+function stopPublicMenuListener() {
+  if (unsubscribePublicMenu) unsubscribePublicMenu();
+  unsubscribePublicMenu = null;
+  byId("publicMenuList").innerHTML = "";
+}
+
+function startPublicMenuListener() {
+  if (unsubscribePublicMenu) return;
+  byId("publicMenuStatus").textContent = "Đang tải thực đơn…";
+  unsubscribePublicMenu = onSnapshot(
+    query(menuRef, where("hien_thi", "==", true)),
+    (snapshot) => {
+      const items = snapshot.docs
+        .map((itemDoc) => ({ ...createMenuItem(itemDoc.data()), id: itemDoc.id }))
+        .filter((item) => item.hien_thi && !item.da_xoa)
+        .sort((left, right) => left.thu_tu - right.thu_tu || left.ten.localeCompare(right.ten, "vi"));
+      renderPublicMenu(items);
+      byId("publicMenuStatus").textContent = items.length
+        ? `${items.length} món đang được hiển thị.`
+        : "Hiện chưa có món nào được hiển thị.";
+    },
+    (error) => {
+      console.error("Không thể tải thực đơn công khai:", error);
+      byId("publicMenuStatus").textContent = "Không thể tải thực đơn. Vui lòng thử lại sau.";
+    }
+  );
+}
+
+function syncUnauthenticatedView() {
+  if (currentUser) return;
+  if (adminAccessReady && adminAccessMode === "public") {
+    setAuthView("public");
+    startPublicMenuListener();
+    return;
+  }
+  stopPublicMenuListener();
+  setAuthView(deniedAfterSignOut ? "denied" : "auth");
+  if (!deniedAfterSignOut) byId("authMessage").textContent = "";
+}
+
+async function toggleAdminAccess() {
+  if (!currentUser || currentRole !== "owner" || !adminAccessReady || isSavingAdminAccess) return;
+  isSavingAdminAccess = true;
+  updateAdminAccessToggle();
+  const nextMode = adminAccessMode === "public" ? "private" : "public";
+  try {
+    await setDoc(adminAccessRef, { mode: nextMode, updatedAt: serverTimestamp() });
+    showMessage(`Chế độ truy cập đã chuyển sang ${nextMode === "public" ? "Công khai" : "Riêng tư"}.`);
+  } catch (error) {
+    console.error("Không thể cập nhật chế độ truy cập:", error);
+    showError(`Không thể cập nhật chế độ truy cập: ${error.message}`);
+  } finally {
+    isSavingAdminAccess = false;
+    updateAdminAccessToggle();
+  }
 }
 
 function setInactivityTimer() {
@@ -357,6 +455,7 @@ function stopAdminListeners() {
   if (unsubscribeStaff) unsubscribeStaff();
   if (unsubscribeOwnRole) unsubscribeOwnRole();
   if (unsubscribeStorefrontSettings) unsubscribeStorefrontSettings();
+  stopPublicMenuListener();
   unsubscribeMenu = null;
   unsubscribeOrders = null;
   unsubscribeStaff = null;
@@ -406,6 +505,7 @@ function startAdminListeners() {
     if (!snapshot.exists() || !snapshot.data().active || snapshot.data().role !== currentRole) {
       stopAdminListeners();
       currentRole = "";
+      updateAdminAccessToggle();
       await signOut(auth);
       setAuthView("denied");
       byId("deniedMessage").textContent = "Quyền truy cập đã bị thu hồi hoặc thay đổi. Đăng nhập lại để tiếp tục.";
@@ -414,6 +514,29 @@ function startAdminListeners() {
 }
 
 renderStoreBrand(STOREFRONT_CONFIG, true);
+
+onSnapshot(adminAccessRef, (snapshot) => {
+  adminAccessMode = snapshot.exists() && snapshot.data().mode === "public" ? "public" : "private";
+  adminAccessReady = true;
+  adminAccessLoadError = "";
+  updateAdminAccessToggle();
+  if (!currentUser) {
+    if (adminAccessMode === "private") byId("publicAuthMessage").textContent = "";
+    syncUnauthenticatedView();
+  }
+}, (error) => {
+  console.error("Không thể đọc chế độ truy cập quản trị:", error);
+  adminAccessMode = "private";
+  adminAccessReady = false;
+  adminAccessLoadError = error.message;
+  updateAdminAccessToggle();
+  if (!currentUser) {
+    syncUnauthenticatedView();
+    byId("authMessage").textContent = "Không thể kiểm tra chế độ truy cập. Hãy đăng nhập hoặc thử tải lại trang.";
+  } else {
+    showError(`Không thể đọc chế độ truy cập quản trị: ${error.message}`);
+  }
+});
 
 onAuthStateChanged(auth, async (user) => {
   stopAdminListeners();
@@ -427,13 +550,14 @@ onAuthStateChanged(auth, async (user) => {
   window.clearTimeout(inactivityTimer);
   currentUser = user;
   currentRole = "";
+  updateAdminAccessToggle();
   if (!user) {
-    setAuthView(deniedAfterSignOut ? "denied" : "auth");
-    if (!deniedAfterSignOut) byId("authMessage").textContent = "";
+    syncUnauthenticatedView();
     deniedAfterSignOut = false;
     return;
   }
 
+  byId("publicAuthMessage").textContent = "";
   setAuthView("auth");
   byId("authMessage").textContent = "Đang kiểm tra quyền truy cập...";
   try {
@@ -446,8 +570,12 @@ onAuthStateChanged(auth, async (user) => {
       return;
     }
     currentRole = role;
+    updateAdminAccessToggle();
     setAuthView("app");
     byId("currentUserBadge").textContent = `${user.displayName || user.email} · ${roleLabel(role)}`;
+    if (adminAccessLoadError) {
+      showError(`Không thể đọc chế độ truy cập quản trị: ${adminAccessLoadError}`);
+    }
     const canManageMenu = role === "owner" || role === "manager";
     const canManageStaff = role === "owner";
     byId("menuSection").classList.toggle("hidden", !canManageMenu);
@@ -476,19 +604,28 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-byId("googleSignInBtn").addEventListener("click", async () => {
+async function signInWithGoogle() {
   byId("authMessage").textContent = "Đang kết nối với Google...";
+  byId("publicAuthMessage").textContent = publicAdminPanel.classList.contains("hidden")
+    ? ""
+    : "Đang kết nối với Google...";
   try {
     await setPersistence(auth, browserSessionPersistence);
     await signInWithPopup(auth, googleProvider);
   } catch (error) {
-    byId("authMessage").textContent = error.code === "auth/configuration-not-found"
+    const message = error.code === "auth/configuration-not-found"
       ? "Google Sign-In chưa được bật trong Firebase Authentication của dự án."
       : `Đăng nhập thất bại: ${error.message}`;
+    byId("authMessage").textContent = message;
+    byId("publicAuthMessage").textContent = publicAdminPanel.classList.contains("hidden") ? "" : message;
   }
-});
+}
+
+byId("googleSignInBtn").addEventListener("click", signInWithGoogle);
+byId("publicAdminSignInBtn").addEventListener("click", signInWithGoogle);
 
 byId("signOutBtn").addEventListener("click", () => signOut(auth));
+byId("adminAccessToggle").addEventListener("click", toggleAdminAccess);
 byId("deniedSignOutBtn").addEventListener("click", () => {
   deniedAfterSignOut = false;
   setAuthView("auth");

@@ -774,6 +774,7 @@ function renderCart() {
   $("#cartSubtotal").textContent = formatPrice(cartSubtotal(cart));
   $("#deliveryFee").textContent = formatPrice(0);
   $("#cartTotal").textContent = formatPrice(cartSubtotal(cart));
+  updatePaymentMethod();
   $("#placeOrderBtn").disabled = cart.length === 0;
 
   if (!cart.length) {
@@ -809,6 +810,31 @@ function openDialog(dialog) {
 
 function selectedFulfillment() {
   return $('input[name="fulfillment"]:checked')?.value || "pickup";
+}
+
+function selectedPaymentMethod() {
+  return $('input[name="paymentMethod"]:checked')?.value || "cash_on_delivery";
+}
+
+function updatePaymentMethod() {
+  const bankTransferSelected = selectedPaymentMethod() === "bank_transfer_qr";
+  $("#bankTransferDetails").classList.toggle("hidden", !bankTransferSelected);
+  $("#bankTransferTotal").textContent = $("#cartTotal").textContent;
+  const phone = $("#customerPhone").value.trim().replace(/\s+/g, "");
+  $("#transferNote").value = phone ? `PARISCAFE ${phone}` : "PARISCAFE";
+}
+
+async function copyTransferNote() {
+  const note = $("#transferNote");
+  try {
+    await navigator.clipboard.writeText(note.value);
+    showToast("Đã sao chép nội dung chuyển khoản.");
+  } catch (error) {
+    console.error("Không thể sao chép nội dung chuyển khoản:", error);
+    note.focus();
+    note.select();
+    showToast("Không thể sao chép tự động. Nội dung đã được chọn để sao chép thủ công.");
+  }
 }
 
 function updateFulfillmentFields() {
@@ -915,6 +941,7 @@ async function submitOrder(event) {
   button.disabled = true;
   button.textContent = "Đang gửi đơn…";
   const fulfillment = selectedFulfillment();
+  const paymentMethod = selectedPaymentMethod();
   const address = fulfillment === "delivery" ? {
     street: $("#deliveryStreet").value.trim(),
     ward: $("#deliveryWard").value.trim(),
@@ -979,6 +1006,7 @@ async function submitOrder(event) {
           note: [orderNote, deliveryNote].filter(Boolean).join("\n")
         },
         hinh_thuc_nhan: fulfillment,
+        paymentMethod,
         thoi_gian_nhan: fulfillmentTime,
         dia_chi_giao: address,
         don_vi_giao: fulfillment === "delivery" ? `shipper của ${storeName}` : null,
@@ -1000,6 +1028,7 @@ async function submitOrder(event) {
     renderCart();
     $("#checkoutForm").reset();
     updateFulfillmentFields();
+    updatePaymentMethod();
     $("#cartDialog").close();
     showToast("Đơn hàng đã được gửi. Tiệm sẽ liên hệ để xác nhận.");
   } catch (error) {
@@ -1205,6 +1234,9 @@ function initializeEvents() {
     clearCheckoutError();
     updateFulfillmentFields();
   }));
+  $$('input[name="paymentMethod"]').forEach((input) => input.addEventListener("change", updatePaymentMethod));
+  $("#customerPhone").addEventListener("input", updatePaymentMethod);
+  $("#copyTransferNoteBtn").addEventListener("click", copyTransferNote);
   $("#checkoutForm").addEventListener("submit", submitOrder);
   $("#reservationForm").addEventListener("submit", submitReservation);
   $("#contactForm").addEventListener("submit", submitContactMessage);

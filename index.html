@@ -8,7 +8,7 @@
   <title>paris-cafe — Boulangerie, Pâtisserie & Coffee House</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./js/storefront/image-fallbacks.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/variables.css" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
@@ -142,49 +142,27 @@
       <div id="menuGrid" class="menu-list menu-grid-layout" aria-live="polite"></div>
     </section>
 
-    <section id="story" class="store-container section-space">
-      <div class="story-panel">
-        <div class="story-top">
-          <div class="story-heading">
-            <p class="editorial-kicker">Notre savoir-faire</p>
-            <div class="story-tags" aria-label="Tinh thần của tiệm">
-              <span>ATMOSPHERE</span>
-              <span>TASTE</span>
-              <span>QUALITY</span>
-              <span>VISUAL</span>
-            </div>
-            <h2 class="font-editorial">Chậm rãi từ men tự nhiên đến từng lớp bột.</h2>
-          </div>
-          <div class="story-top-aside">
-            <p class="story-intro-copy"><span data-store-name>paris-cafe</span> lấy cảm hứng từ boulangerie và pâtisserie Pháp, đồng thời dành chỗ cho những món bánh và thức uống Anh được yêu thích.</p>
-            <div class="story-images">
-              <img src="./sample/food-image/berry-tart.png" data-fallback-src="./sample/food-image/chocolate-cake-slice.png" alt="Bánh tart trái cây tươi" loading="lazy" />
-              <img src="./sample/food-image/egg-tart.png" data-fallback-src="./sample/food-image/burnt-cheesecake.png" alt="Bánh tart trứng nướng" loading="lazy" />
-            </div>
-          </div>
+    <section id="story" class="store-container section-space" aria-label="Về chúng tôi — paris-cafe">
+      <div class="about-poster-wrap">
+        <div class="about-poster-stage">
+          <img
+            class="about-poster-img"
+            src="./sample/ABOUT.jpg?v=2"
+            width="2000"
+            height="1229"
+            alt="Về chúng tôi — Tiệm bánh này kể chuyện gì? Không gian, Chất lượng, Hương vị, Thị giác. Vị thanh, chi tiết chăm chút và ánh đèn dịu khiến lần đầu ghé tiệm đã thấy quen. Chúng tôi tin vào sự đều tay và cái tâm làm nghề—để chính căn tiệm trở thành một kỷ niệm. 15 năm ấp ủ ý tưởng, 3 ca nướng mỗi ngày, 24 giờ ủ bột tối đa. Chúng tôi nướng nhiều ca mỗi ngày để bánh luôn tươi ấm. Từng khối bột được ủ lạnh tới 24 giờ cho vị sâu, thớ mịn và hương men tự nhiên. Mỗi mẻ bột đều có lịch nghỉ riêng và được chia lô nhỏ, để khi tới tay bạn, lớp vỏ vẫn giòn nhẹ, ruột vẫn mềm và thơm đúng lúc."
+            loading="lazy"
+            decoding="async"
+          />
+          <a href="#location" class="about-poster-cta about-poster-cta-overlay">
+            <span>Khám phá tiệm</span>
+            <span class="about-poster-cta-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
-        <div class="story-bottom">
-          <div class="story-stats" aria-label="Ba điều làm nên tinh thần của tiệm">
-            <div class="story-stat">
-              <strong>15</strong>
-              <span class="story-stat-caption">nét chấm phá</span>
-            </div>
-            <div class="story-stat">
-              <strong>3</strong>
-              <span class="story-stat-caption">điều tiệm trân trọng</span>
-            </div>
-            <div class="story-stat">
-              <strong>24</strong>
-              <span class="story-stat-caption">khoảnh khắc sẻ chia</span>
-            </div>
-          </div>
-          <div class="story-cycle">
-            <p class="editorial-kicker">Du four à la table</p>
-            <h3>Từ lò nướng đến bàn ăn.</h3>
-            <p>Chúng tôi trân trọng nguyên liệu, thời gian ủ và niềm vui sẻ chia quanh một chiếc bàn.</p>
-            <a href="#location" class="text-link story-cta">Ghé thăm cửa hàng <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
+        <a href="#location" class="about-poster-cta about-poster-cta-mobile">
+          <span>Khám phá tiệm</span>
+          <span class="about-poster-cta-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
@@ -384,6 +362,23 @@
       <p class="free-delivery-note">Giao tận nơi do shipper của <span data-store-name>paris-cafe</span> thực hiện. Phí giao hàng trong khu vực phục vụ: <strong>$0.00</strong>.</p>
       <p id="checkoutConfigNotice" class="config-notice hidden"></p>
       <p id="checkoutMessage" class="form-message hidden" role="alert" aria-live="assertive"></p>
+      <fieldset class="payment-options">
+        <legend>Phương thức thanh toán *</legend>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="cash_on_delivery" checked /> Thanh toán khi nhận hàng</label>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="bank_transfer_qr" /> Chuyển khoản ngân hàng (QR)</label>
+      </fieldset>
+      <div id="bankTransferDetails" class="bank-transfer-details hidden">
+        <img src="./sample/ma-qr.jpg" alt="Mã QR chuyển khoản ngân hàng" width="180" height="180" />
+        <div class="bank-transfer-info">
+          <p>Chủ tài khoản <strong>NGUYEN TRI QUYEN</strong></p>
+          <p>Số tiền <strong id="bankTransferTotal">$0.00</strong></p>
+          <label for="transferNote">Nội dung chuyển khoản</label>
+          <div class="transfer-note-control">
+            <input id="transferNote" type="text" readonly aria-label="Nội dung chuyển khoản để sao chép" value="PARISCAFE" />
+            <button id="copyTransferNoteBtn" type="button" class="btn-outline">Sao chép</button>
+          </div>
+        </div>
+      </div>
       <button id="placeOrderBtn" type="submit" class="btn-primary w-full px-5 py-3 font-semibold">Gửi đơn hàng</button>
       <p class="guest-checkout-note">Đặt hàng nhanh, không cần tạo tài khoản.</p>
     </form>

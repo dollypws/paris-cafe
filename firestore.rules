@@ -166,6 +166,21 @@ service cloud.firestore {
         && data.payment_status == 'Chưa thanh toán';
     }
 
+    match /settings/adminAccess {
+      function validAdminAccess(data) {
+        return data.keys().hasAll(['mode', 'updatedAt'])
+          && data.keys().hasOnly(['mode', 'updatedAt'])
+          && data.mode in ['private', 'public']
+          && data.updatedAt is timestamp
+          && data.updatedAt == request.time;
+      }
+
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isOwner() && validAdminAccess(request.resource.data);
+      allow delete: if false;
+    }
+
     function validOrderStatusTransition(currentStatus, nextStatus) {
       return (currentStatus in ['pending', 'Chờ xác nhận']
           && nextStatus in ['preparing', 'cancelled'])
