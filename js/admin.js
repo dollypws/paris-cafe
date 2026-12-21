@@ -367,6 +367,17 @@ function syncUnauthenticatedView() {
   if (!deniedAfterSignOut) byId("authMessage").textContent = "";
 }
 
+function showDeniedView(message) {
+  if (adminAccessReady && adminAccessMode === "public") {
+    deniedAfterSignOut = false;
+    setAuthView("public");
+    startPublicMenuListener();
+    return;
+  }
+  setAuthView("denied");
+  byId("deniedMessage").textContent = message;
+}
+
 async function toggleAdminAccess() {
   if (!currentUser || currentRole !== "owner" || !adminAccessReady || isSavingAdminAccess) return;
   isSavingAdminAccess = true;
@@ -507,8 +518,7 @@ function startAdminListeners() {
       currentRole = "";
       updateAdminAccessToggle();
       await signOut(auth);
-      setAuthView("denied");
-      byId("deniedMessage").textContent = "Quyền truy cập đã bị thu hồi hoặc thay đổi. Đăng nhập lại để tiếp tục.";
+      showDeniedView("Quyền truy cập đã bị thu hồi hoặc thay đổi. Đăng nhập lại để tiếp tục.");
     }
   }, (error) => showError(`Không thể kiểm tra quyền hiện tại: ${error.message}`));
 }
@@ -565,8 +575,7 @@ onAuthStateChanged(auth, async (user) => {
     if (!role) {
       deniedAfterSignOut = true;
       await signOut(auth);
-      setAuthView("denied");
-      byId("deniedMessage").textContent = "Tài khoản này chưa được cấp quyền. Nếu đây là lần thiết lập đầu tiên, Chủ tiệm cần cấu hình config/security trong Firestore với ownerEmail đúng email Google của mình.";
+      showDeniedView("Tài khoản này chưa được cấp quyền. Nếu đây là lần thiết lập đầu tiên, Chủ tiệm cần cấu hình config/security trong Firestore với ownerEmail đúng email Google của mình.");
       return;
     }
     currentRole = role;
@@ -595,8 +604,7 @@ onAuthStateChanged(auth, async (user) => {
     if (error.code === "permission-denied") {
       deniedAfterSignOut = true;
       await signOut(auth);
-      setAuthView("denied");
-      byId("deniedMessage").textContent = "Tài khoản này chưa được cấp quyền. Nếu đây là lần thiết lập đầu tiên, Chủ tiệm cần cấu hình config/security trong Firestore với ownerEmail đúng email Google của mình.";
+      showDeniedView("Tài khoản này chưa được cấp quyền. Nếu đây là lần thiết lập đầu tiên, Chủ tiệm cần cấu hình config/security trong Firestore với ownerEmail đúng email Google của mình.");
     } else {
       setAuthView("auth");
       byId("authMessage").textContent = `Không thể xác thực quyền: ${error.message}`;
