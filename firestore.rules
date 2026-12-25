@@ -137,12 +137,14 @@ service cloud.firestore {
       return data.keys().hasAll([
           'customer', 'items', 'totalAmount', 'status', 'createdAt',
           'hinh_thuc_nhan', 'thoi_gian_nhan', 'dia_chi_giao', 'don_vi_giao',
-          'tam_tinh', 'phi_giao_hang', 'tong_tien', 'currency', 'ghi_chu', 'payment_status'
+          'tam_tinh', 'phi_giao_hang', 'tong_tien', 'currency', 'ghi_chu',
+          'paymentMethod', 'payment_status'
         ])
         && data.keys().hasOnly([
           'customer', 'items', 'totalAmount', 'status', 'createdAt',
           'hinh_thuc_nhan', 'thoi_gian_nhan', 'dia_chi_giao', 'don_vi_giao',
-          'tam_tinh', 'phi_giao_hang', 'tong_tien', 'currency', 'ghi_chu', 'payment_status'
+          'tam_tinh', 'phi_giao_hang', 'tong_tien', 'currency', 'ghi_chu',
+          'paymentMethod', 'payment_status'
         ])
         && validOrderCustomer(data.customer)
         && data.items is list
@@ -163,6 +165,7 @@ service cloud.firestore {
         && data.currency == 'USD'
         && data.ghi_chu is string
         && data.ghi_chu.size() <= 500
+        && data.paymentMethod in ['cash_on_delivery', 'bank_transfer_qr']
         && data.payment_status == 'Chưa thanh toán';
     }
 
