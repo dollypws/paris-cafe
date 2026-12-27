@@ -70,7 +70,6 @@ export const STOREFRONT_CONFIG = {
   delivery: {
     enabled: true,
     feeUsd: 0,
-    serviceAreaLabels: [],
     minimumOrderUsd: null
   },
   booking: {

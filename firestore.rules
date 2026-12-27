@@ -159,9 +159,11 @@ service cloud.firestore {
         && (data.don_vi_giao == null || data.don_vi_giao is string)
         && data.totalAmount is number
         && data.totalAmount >= 0
-        && data.tam_tinh == data.totalAmount
+        && data.phi_giao_hang is number
+        && data.phi_giao_hang >= 0
+        && (data.hinh_thuc_nhan == 'delivery' || data.phi_giao_hang == 0)
+        && data.totalAmount == data.tam_tinh + data.phi_giao_hang
         && data.tong_tien == data.totalAmount
-        && data.phi_giao_hang == 0
         && data.currency == 'USD'
         && data.ghi_chu is string
         && data.ghi_chu.size() <= 500

@@ -771,10 +771,7 @@ function renderCart() {
   const count = cart.reduce((sum, item) => sum + item.so_luong, 0);
   $("#cartCount").textContent = String(count);
   $("#mobileCartCount").textContent = String(count);
-  $("#cartSubtotal").textContent = formatPrice(cartSubtotal(cart));
-  $("#deliveryFee").textContent = formatPrice(0);
-  $("#cartTotal").textContent = formatPrice(cartSubtotal(cart));
-  updatePaymentMethod();
+  updateOrderSummary();
   $("#placeOrderBtn").disabled = cart.length === 0;
 
   if (!cart.length) {
@@ -816,6 +813,19 @@ function selectedPaymentMethod() {
   return $('input[name="paymentMethod"]:checked')?.value || "cash_on_delivery";
 }
 
+function deliveryFeeFor(fulfillment = selectedFulfillment()) {
+  return fulfillment === "delivery" ? (STOREFRONT_CONFIG.delivery.feeUsd ?? 0) : 0;
+}
+
+function updateOrderSummary() {
+  const subtotal = cartSubtotal(cart);
+  const deliveryFee = deliveryFeeFor();
+  $("#cartSubtotal").textContent = formatPrice(subtotal);
+  $("#deliveryFee").textContent = formatPrice(deliveryFee);
+  $("#cartTotal").textContent = formatPrice(subtotal + deliveryFee);
+  updatePaymentMethod();
+}
+
 function updatePaymentMethod() {
   const bankTransferSelected = selectedPaymentMethod() === "bank_transfer_qr";
   $("#bankTransferDetails").classList.toggle("hidden", !bankTransferSelected);
@@ -847,6 +857,7 @@ function updateFulfillmentFields() {
   $("#deliveryCity").required = delivery;
   $("#pickupTime").required = true;
   $("#pickupTimeWrap label")?.replaceChildren(document.createTextNode(delivery ? "Thời gian giao mong muốn *" : "Thời gian lấy tại tiệm *"), $("#pickupTime"));
+  updateOrderSummary();
   updateCheckoutConfiguration();
 }
 
@@ -858,19 +869,8 @@ function updateCheckoutConfiguration() {
     message = "Tiệm chưa cấu hình giờ hoạt động; hiện chưa thể xác nhận thời gian nhận đơn.";
   } else if (fulfillment === "delivery" && !STOREFRONT_CONFIG.delivery.enabled) {
     message = "Tiệm hiện chưa bật giao hàng.";
-  } else if (fulfillment === "delivery" && !STOREFRONT_CONFIG.delivery.serviceAreaLabels.length) {
-    message = "Khu vực phục vụ chưa được cấu hình. Giao hàng miễn phí bằng shipper của tiệm sẽ khả dụng sau khi tiệm cập nhật khu vực.";
   }
   setMessage(notice, message, Boolean(message));
-}
-
-function findServiceArea(address) {
-  const normalizedAddress = normalizeMenuName(address);
-  if (!normalizedAddress) return "";
-  return STOREFRONT_CONFIG.delivery.serviceAreaLabels.find((area) => {
-    const normalizedArea = normalizeMenuName(area);
-    return normalizedArea && normalizedAddress.includes(normalizedArea);
-  }) || "";
 }
 
 function validPhone(value) {
@@ -910,7 +910,6 @@ function validateOrderForm() {
     ].map((part) => part.trim()).filter(Boolean).join(", ");
     if (!address) return "Vui lòng nhập đầy đủ địa chỉ giao hàng.";
     if (address.length > 500) return "Địa chỉ giao hàng không được vượt quá 500 ký tự.";
-    if (!findServiceArea(address)) return "Địa chỉ chưa nằm trong khu vực giao hàng miễn phí đã cấu hình.";
     const unavailable = cart.find((item) => !item.giao_duoc);
     if (unavailable) return `${unavailable.ten} hiện không hỗ trợ giao hàng.`;
   }
@@ -993,6 +992,8 @@ async function submitOrder(event) {
         ghi_chu: line.ghi_chu
       }));
       const subtotal = orderItems.reduce((sum, item) => sum + item.gia_don_vi * item.so_luong, 0);
+      const deliveryFee = deliveryFeeFor(fulfillment);
+      const total = subtotal + deliveryFee;
       const deliveryAddress = address
         ? [address.street, address.ward, address.district, address.city].filter(Boolean).join(", ")
         : "";
@@ -1012,9 +1013,9 @@ async function submitOrder(event) {
         don_vi_giao: fulfillment === "delivery" ? `shipper của ${storeName}` : null,
         items: orderItems,
         tam_tinh: subtotal,
-        phi_giao_hang: 0,
-        tong_tien: subtotal,
-        totalAmount: subtotal,
+        phi_giao_hang: deliveryFee,
+        tong_tien: total,
+        totalAmount: total,
         currency: "USD",
         ghi_chu: orderNote,
         status: "pending",
